@@ -1,0 +1,66 @@
+name: Daily deal scan
+
+# 00:30 UTC = 06:00 IST. GitHub scheduled runs may start a few minutes late.
+on:
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+    inputs:
+      wide:
+        description: "Full sweep — scan every destination today"
+        type: boolean
+        default: false
+      provider:
+        description: "Data provider"
+        type: choice
+        default: auto
+        options: [auto, amadeus, demo]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deal-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run deal scan
+        run: |
+          if [ "${{ inputs.wide }}" = "true" ]; then
+            python3 run_scan.py --provider "${{ inputs.provider }}" --wide
+          else
+            python3 run_scan.py --provider "${{ inputs.provider }}"
+          fi
+        env:
+          AMADEUS_CLIENT_ID: ${{ secrets.AMADEUS_CLIENT_ID }}
+          AMADEUS_CLIENT_SECRET: ${{ secrets.AMADEUS_CLIENT_SECRET }}
+          AMADEUS_ENV: ${{ secrets.AMADEUS_ENV }}
+
+      # scan_log.json changes on every run, so this commit also keeps the
+      # scheduled workflow alive (GitHub disables crons after 60 idle days).
+      - name: Commit scan results
+        if: always()
+        run: |
+          git config user.name "deal-radar-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A docs
+          if git diff --cached --quiet; then
+            echo "No data changes to commit"
+          else
+            git commit -m "scan: $(date -u '+%Y-%m-%d %H:%M UTC')"
+            git push
+          fi

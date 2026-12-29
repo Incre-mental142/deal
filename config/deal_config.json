@@ -1,0 +1,757 @@
+{
+  "site": {
+    "title": "DEAL — flight deals from Delhi",
+    "tagline": "DEL + A = DEAL · daily airline-direct deals from New Delhi",
+    "scan_schedule_ist": "daily ~06:00 IST"
+  },
+  "home": {
+    "code": "DEL",
+    "city": "New Delhi",
+    "country": "India",
+    "flag": "🇮🇳"
+  },
+  "nearby_airports": [
+    {
+      "code": "ATQ",
+      "city": "Amritsar",
+      "ground_cost_pp_inr": 4500,
+      "transit_note": "Vande Bharat train ~6h or drive ~5h each way; round-trip cost for two incl. local transfers",
+      "transit_hours_roundtrip": 12,
+      "enabled": false
+    },
+    {
+      "code": "IXC",
+      "city": "Chandigarh",
+      "ground_cost_pp_inr": 3000,
+      "transit_note": "Shatabdi train ~3h or drive ~4h each way; round-trip for two incl. local transfers",
+      "transit_hours_roundtrip": 8,
+      "enabled": false
+    },
+    {
+      "code": "JAI",
+      "city": "Jaipur",
+      "ground_cost_pp_inr": 4000,
+      "transit_note": "Train ~4.5h or drive ~5h each way; round-trip for two incl. local transfers",
+      "transit_hours_roundtrip": 10,
+      "enabled": false
+    },
+    {
+      "code": "LKO",
+      "city": "Lucknow",
+      "ground_cost_pp_inr": 5000,
+      "transit_note": "Overnight/express train ~6-8h or drive ~8h each way; round-trip for two incl. local transfers",
+      "transit_hours_roundtrip": 16,
+      "enabled": false
+    },
+    {
+      "code": "DED",
+      "city": "Dehradun",
+      "ground_cost_pp_inr": 4500,
+      "transit_note": "Vande Bharat train ~4.5h or drive ~5.5h each way; round-trip for two incl. local transfers",
+      "transit_hours_roundtrip": 11,
+      "enabled": false
+    }
+  ],
+  "scan": {
+    "horizon_days": [32, 92],
+    "date_pairs_per_dest": 2,
+    "london_date_pairs": 3,
+    "max_api_calls_per_day": 55,
+    "sleep_between_calls_s": 0.35,
+    "max_layover_hours": 14,
+    "min_layover_minutes": 60,
+    "nights_by_region": {
+      "south_asia": [4, 7],
+      "se_asia": [4, 8],
+      "gulf": [4, 7],
+      "central_asia": [5, 8],
+      "east_asia": [5, 9],
+      "africa": [6, 10],
+      "europe": [7, 11],
+      "americas": [7, 12],
+      "oceania": [7, 12]
+    },
+    "depart_hour_choices": ["06:20", "09:45", "13:10", "15:50", "19:35", "23:05"]
+  },
+  "scoring": {
+    "min_raw_savings_pct": 15,
+    "tier_epic": 35,
+    "tier_great": 25,
+    "bonus_visa_free_voa": 5,
+    "bonus_eta": 3,
+    "bonus_evisa": 2,
+    "bonus_london": 5,
+    "bonus_direct": 2,
+    "max_deals_per_dest": 3
+  },
+  "history": {
+    "keep_days": 35,
+    "days_for_typical": 30,
+    "min_history_days": 8,
+    "exclude_deal_days": true,
+    "deal_day_threshold_pct": 15,
+    "note": "'Usual price' per sector = median of observed published fares over the last 30 days (sale days excluded), seeded from Google Flights typical prices in each destination's baseline_inr until ~8 days of history build up."
+  },
+  "destinations": [
+    {
+      "key": "LON", "iata": "LON", "airports": ["LHR", "LGW", "STN"],
+      "city": "London", "country": "United Kingdom", "flag": "🇬🇧", "region": "europe",
+      "tier": 0, "baseline_inr": 52000, "hours_direct": 9.3,
+      "direct_carriers": ["AI", "VS"], "is_london": true,
+      "visa": {
+        "status": "visa_required",
+        "note": "Standard Visitor visa £135 (6 months; apply ~3 weeks ahead via VFS). UK ETA does not apply to Indians.",
+        "check": "https://www.gov.uk/standard-visitor"
+      }
+    },
+    {
+      "key": "DXB", "iata": "DXB", "airports": ["DXB"],
+      "city": "Dubai", "country": "United Arab Emirates", "flag": "🇦🇪", "region": "gulf",
+      "tier": 1, "baseline_inr": 26000, "hours_direct": 3.6,
+      "direct_carriers": ["AI", "EK", "FZ"],
+      "visa": {
+        "status": "evisa",
+        "note": "e-Visa easy (~₹7,000, 3-4 days). Visa on arrival if you hold a valid US/UK/EU visa or Green Card.",
+        "check": "https://www.google.com/search?q=UAE+Dubai+visa+for+Indian+passport+holders"
+      }
+    },
+    {
+      "key": "BKK", "iata": "BKK", "airports": ["BKK", "DMK"],
+      "city": "Bangkok", "country": "Thailand", "flag": "🇹🇭", "region": "se_asia",
+      "tier": 1, "baseline_inr": 21000, "hours_direct": 4.1,
+      "direct_carriers": ["AI", "TG"],
+      "visa": {
+        "status": "visa_free",
+        "note": "Visa-free 30 days (cut from 60 in Sep 2026). Fill the TDAC arrival card online before landing.",
+        "check": "https://tdac.immigration.go.th"
+      }
+    },
+    {
+      "key": "SIN", "iata": "SIN", "airports": ["SIN"],
+      "city": "Singapore", "country": "Singapore", "flag": "🇸🇬", "region": "se_asia",
+      "tier": 1, "baseline_inr": 30000, "hours_direct": 5.7,
+      "direct_carriers": ["AI", "SQ"],
+      "visa": {
+        "status": "evisa",
+        "note": "e-Visa via authorised agents; 96-hour visa-free transit (VIFFT) possible on some routings.",
+        "check": "https://www.google.com/search?q=Singapore+visa+for+Indian+passport+holders"
+      }
+    },
+    {
+      "key": "MLE", "iata": "MLE", "airports": ["MLE"],
+      "city": "Malé (Maldives)", "country": "Maldives", "flag": "🇲🇻", "region": "south_asia",
+      "tier": 1, "baseline_inr": 30000, "hours_direct": 4.4,
+      "direct_carriers": ["AI"],
+      "visa": {
+        "status": "visa_free",
+        "note": "Free visa on arrival, up to 90 days. Fill the IMUGA traveller declaration online before arrival.",
+        "check": "https://imuga.immigration.gov.mv"
+      }
+    },
+    {
+      "key": "KTM", "iata": "KTM", "airports": ["KTM"],
+      "city": "Kathmandu", "country": "Nepal", "flag": "🇳🇵", "region": "south_asia",
+      "tier": 1, "baseline_inr": 12000, "hours_direct": 1.5,
+      "direct_carriers": ["AI"],
+      "visa": {
+        "status": "visa_free",
+        "note": "No visa needed — passport (or even Voter ID) works for Indians.",
+        "check": "https://www.google.com/search?q=Nepal+entry+for+Indian+citizens"
+      }
+    },
+    {
+      "key": "CMB", "iata": "CMB", "airports": ["CMB"],
+      "city": "Colombo", "country": "Sri Lanka", "flag": "🇱🇰", "region": "south_asia",
+      "tier": 1, "baseline_inr": 17000, "hours_direct": 3.6,
+      "direct_carriers": ["AI", "UL"],
+      "visa": {
+        "status": "eta",
+        "note": "Free ETA (30 days, double entry) since May 2026 — apply on eta.gov.lk; airlines check it at boarding.",
+        "check": "https://eta.gov.lk"
+      }
+    },
+    {
+      "key": "KUL", "iata": "KUL", "airports": ["KUL"],
+      "city": "Kuala Lumpur", "country": "Malaysia", "flag": "🇲🇾", "region": "se_asia",
+      "tier": 1, "baseline_inr": 24000, "hours_direct": 5.3,
+      "direct_carriers": ["MH"],
+      "visa": {
+        "status": "visa_free",
+        "note": "Visa-free 30 days only until 31 Dec 2026; eVISA needed from 1 Jan 2027. Fill the MDAC arrival card.",
+        "check": "https://www.google.com/search?q=Malaysia+eVISA+MDAC+Indian+passport"
+      }
+    },
+    {
+      "key": "DPS", "iata": "DPS", "airports": ["DPS"],
+      "city": "Bali (Denpasar)", "country": "Indonesia", "flag": "🇮🇩", "region": "se_asia",
+      "tier": 1, "baseline_inr": 35000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "voa",
+        "note": "Visa on arrival IDR 500,000 (30 days, extendable once); e-VOA online skips the queue. Bali tourist levy extra.",
+        "check": "https://evisa.imigrasi.go.id"
+      }
+    },
+    {
+      "key": "IST", "iata": "IST", "airports": ["IST", "SAW"],
+      "city": "Istanbul", "country": "Türkiye", "flag": "🇹🇷", "region": "europe",
+      "tier": 1, "baseline_inr": 40000, "hours_direct": 6.0,
+      "direct_carriers": ["AI", "TK"],
+      "visa": {
+        "status": "evisa",
+        "note": "e-Visa ~$50 if you hold a valid US/UK/Schengen visa or residence; otherwise apply via embassy.",
+        "check": "https://www.google.com/search?q=Turkey+eVisa+Indian+passport"
+      }
+    },
+    {
+      "key": "PAR", "iata": "PAR", "airports": ["CDG", "ORY"],
+      "city": "Paris", "country": "France", "flag": "🇫🇷", "region": "europe",
+      "tier": 2, "baseline_inr": 48000, "hours_direct": 9.0,
+      "direct_carriers": ["AI", "AF"],
+      "visa": {
+        "status": "visa_required",
+        "note": "Schengen visa (€90, VFS appointment) — plan ~3-4 weeks; multi-entry often granted.",
+        "check": "https://www.google.com/search?q=Schengen+visa+India+requirements"
+      }
+    },
+    {
+      "key": "TYO", "iata": "TYO", "airports": ["HND", "NRT"],
+      "city": "Tokyo", "country": "Japan", "flag": "🇯🇵", "region": "east_asia",
+      "tier": 2, "baseline_inr": 62000, "hours_direct": 8.6,
+      "direct_carriers": ["AI", "JL"],
+      "visa": {
+        "status": "evisa",
+        "note": "Japan eVisa for Indian tourists (single entry) — apply online, ~5 working days.",
+        "check": "https://www.google.com/search?q=Japan+eVisa+Indian+passport"
+      }
+    },
+    {
+      "key": "AUH", "iata": "AUH", "airports": ["AUH"],
+      "city": "Abu Dhabi", "country": "United Arab Emirates", "flag": "🇦🇪", "region": "gulf",
+      "tier": 2, "baseline_inr": 27000, "hours_direct": 3.4,
+      "direct_carriers": ["EY"],
+      "visa": {
+        "status": "evisa",
+        "note": "e-Visa easy; visa on arrival if you hold a valid US/UK/EU visa or Green Card.",
+        "check": "https://www.google.com/search?q=UAE+visa+for+Indian+passport+holders"
+      }
+    },
+    {
+      "key": "DOH", "iata": "DOH", "airports": ["DOH"],
+      "city": "Doha", "country": "Qatar", "flag": "🇶🇦", "region": "gulf",
+      "tier": 2, "baseline_inr": 28000, "hours_direct": 3.9,
+      "direct_carriers": ["QR"],
+      "visa": {
+        "status": "voa",
+        "note": "Free visa on arrival if your hotel is booked via Discover Qatar; otherwise e-visa.",
+        "check": "https://www.discoverqatar.com/visa"
+      }
+    },
+    {
+      "key": "MCT", "iata": "MCT", "airports": ["MCT"],
+      "city": "Muscat", "country": "Oman", "flag": "🇴🇲", "region": "gulf",
+      "tier": 2, "baseline_inr": 26000, "hours_direct": 3.4,
+      "direct_carriers": ["WY"],
+      "visa": {
+        "status": "evisa",
+        "note": "e-Visa (14-day unsponsored) — quick online approval.",
+        "check": "https://www.google.com/search?q=Oman+eVisa+Indian+passport"
+      }
+    },
+    {
+      "key": "ALA", "iata": "ALA", "airports": ["ALA"],
+      "city": "Almaty", "country": "Kazakhstan", "flag": "🇰🇿", "region": "central_asia",
+      "tier": 2, "baseline_inr": 33000, "hours_direct": 3.6,
+      "direct_carriers": ["KC"],
+      "visa": {
+        "status": "visa_free",
+        "note": "Visa-free 14 days, non-extendable (max 42 days in any 180).",
+        "check": "https://www.google.com/search?q=Kazakhstan+visa+free+Indian+passport"
+      }
+    },
+    {
+      "key": "TAS", "iata": "TAS", "airports": ["TAS"],
+      "city": "Tashkent", "country": "Uzbekistan", "flag": "🇺🇿", "region": "central_asia",
+      "tier": 2, "baseline_inr": 35000, "hours_direct": 2.8,
+      "direct_carriers": ["HY"],
+      "visa": {
+        "status": "evisa",
+        "note": "e-Visa ~$20, ~3 working days. Verify latest rules — some visa-free schemes for Indians exist.",
+        "check": "https://www.google.com/search?q=Uzbekistan+visa+Indian+passport"
+      }
+    },
+    {
+      "key": "GYD", "iata": "GYD", "airports": ["GYD"],
+      "city": "Baku", "country": "Azerbaijan", "flag": "🇦🇿", "region": "central_asia",
+      "tier": 2, "baseline_inr": 38000, "hours_direct": 4.7,
+      "direct_carriers": ["J2"],
+      "visa": {
+        "status": "evisa",
+        "note": "e-Visa ~$25, ~3 days — very easy.",
+        "check": "https://evisa.gov.az"
+      }
+    },
+    {
+      "key": "TBS", "iata": "TBS", "airports": ["TBS"],
+      "city": "Tbilisi", "country": "Georgia", "flag": "🇬🇪", "region": "central_asia",
+      "tier": 2, "baseline_inr": 40000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "evisa",
+        "note": "e-Visa online, OR visa-free ~90 days if you hold a valid US/UK/Schengen visa.",
+        "check": "https://www.google.com/search?q=Georgia+visa+Indian+passport"
+      }
+    },
+    {
+      "key": "EVN", "iata": "EVN", "airports": ["EVN"],
+      "city": "Yerevan", "country": "Armenia", "flag": "🇦🇲", "region": "central_asia",
+      "tier": 2, "baseline_inr": 42000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "evisa",
+        "note": "e-Visa ~$7, ~2 days; some visa-free schemes with Western visas — verify current rule.",
+        "check": "https://www.google.com/search?q=Armenia+visa+Indian+passport"
+      }
+    },
+    {
+      "key": "CGK", "iata": "CGK", "airports": ["CGK"],
+      "city": "Jakarta", "country": "Indonesia", "flag": "🇮🇩", "region": "se_asia",
+      "tier": 2, "baseline_inr": 32000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "voa",
+        "note": "Visa on arrival IDR 500,000 (30 days); e-VOA available online.",
+        "check": "https://evisa.imigrasi.go.id"
+      }
+    },
+    {
+      "key": "SGN", "iata": "SGN", "airports": ["SGN"],
+      "city": "Ho Chi Minh City", "country": "Vietnam", "flag": "🇻🇳", "region": "se_asia",
+      "tier": 2, "baseline_inr": 30000, "hours_direct": 5.0,
+      "direct_carriers": ["VN"],
+      "visa": {
+        "status": "evisa",
+        "note": "e-Visa $25 — 90 days, multiple entry, ~3 days. One of the easiest.",
+        "check": "https://www.google.com/search?q=Vietnam+eVisa+Indian+passport"
+      }
+    },
+    {
+      "key": "HAN", "iata": "HAN", "airports": ["HAN"],
+      "city": "Hanoi", "country": "Vietnam", "flag": "🇻🇳", "region": "se_asia",
+      "tier": 2, "baseline_inr": 32000, "hours_direct": 4.5,
+      "direct_carriers": ["VN"],
+      "visa": {
+        "status": "evisa",
+        "note": "e-Visa $25 — 90 days, multiple entry, ~3 days.",
+        "check": "https://www.google.com/search?q=Vietnam+eVisa+Indian+passport"
+      }
+    },
+    {
+      "key": "HKG", "iata": "HKG", "airports": ["HKG"],
+      "city": "Hong Kong", "country": "Hong Kong SAR", "flag": "🇭🇰", "region": "east_asia",
+      "tier": 2, "baseline_inr": 27000, "hours_direct": 5.6,
+      "direct_carriers": ["AI", "CX"],
+      "visa": {
+        "status": "eta",
+        "note": "Free online Pre-Arrival Registration (PAR) — instant, valid 6 months, multiple visits.",
+        "check": "https://www.google.com/search?q=Hong+Kong+Pre-Arrival+Registration+Indian+passport"
+      }
+    },
+    {
+      "key": "SEL", "iata": "SEL", "airports": ["ICN", "GMP"],
+      "city": "Seoul", "country": "South Korea", "flag": "🇰🇷", "region": "east_asia",
+      "tier": 2, "baseline_inr": 48000, "hours_direct": 7.5,
+      "direct_carriers": ["KE"],
+      "visa": {
+        "status": "visa_required",
+        "note": "Visitor visa required (K-ETA is not a substitute for a visa).",
+        "check": "https://www.google.com/search?q=South+Korea+visa+Indian+passport"
+      }
+    },
+    {
+      "key": "HKT", "iata": "HKT", "airports": ["HKT"],
+      "city": "Phuket", "country": "Thailand", "flag": "🇹🇭", "region": "se_asia",
+      "tier": 2, "baseline_inr": 27000, "hours_direct": 4.7,
+      "direct_carriers": [],
+      "visa": {
+        "status": "visa_free",
+        "note": "Visa-free 30 days; TDAC arrival card online before landing.",
+        "check": "https://tdac.immigration.go.th"
+      }
+    },
+    {
+      "key": "CNX", "iata": "CNX", "airports": ["CNX"],
+      "city": "Chiang Mai", "country": "Thailand", "flag": "🇹🇭", "region": "se_asia",
+      "tier": 2, "baseline_inr": 28000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "visa_free",
+        "note": "Visa-free 30 days; TDAC arrival card online before landing.",
+        "check": "https://tdac.immigration.go.th"
+      }
+    },
+    {
+      "key": "FRA", "iata": "FRA", "airports": ["FRA"],
+      "city": "Frankfurt", "country": "Germany", "flag": "🇩🇪", "region": "europe",
+      "tier": 2, "baseline_inr": 50000, "hours_direct": 8.2,
+      "direct_carriers": ["AI", "LH"],
+      "visa": {
+        "status": "visa_required",
+        "note": "Schengen visa (€90, VFS appointment) — plan ~3-4 weeks.",
+        "check": "https://www.google.com/search?q=Schengen+visa+India+requirements"
+      }
+    },
+    {
+      "key": "AMS", "iata": "AMS", "airports": ["AMS"],
+      "city": "Amsterdam", "country": "Netherlands", "flag": "🇳🇱", "region": "europe",
+      "tier": 2, "baseline_inr": 50000, "hours_direct": 8.8,
+      "direct_carriers": ["KL"],
+      "visa": {
+        "status": "visa_required",
+        "note": "Schengen visa (€90, VFS appointment) — plan ~3-4 weeks.",
+        "check": "https://www.google.com/search?q=Schengen+visa+India+requirements"
+      }
+    },
+    {
+      "key": "ZRH", "iata": "ZRH", "airports": ["ZRH"],
+      "city": "Zurich", "country": "Switzerland", "flag": "🇨🇭", "region": "europe",
+      "tier": 2, "baseline_inr": 52000, "hours_direct": 7.8,
+      "direct_carriers": ["LX"],
+      "visa": {
+        "status": "visa_required",
+        "note": "Schengen visa (€90, VFS appointment) — plan ~3-4 weeks.",
+        "check": "https://www.google.com/search?q=Schengen+visa+India+requirements"
+      }
+    },
+    {
+      "key": "ROM", "iata": "ROM", "airports": ["FCO"],
+      "city": "Rome", "country": "Italy", "flag": "🇮🇹", "region": "europe",
+      "tier": 2, "baseline_inr": 47000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "visa_required",
+        "note": "Schengen visa (€90, VFS appointment) — plan ~3-4 weeks.",
+        "check": "https://www.google.com/search?q=Schengen+visa+India+requirements"
+      }
+    },
+    {
+      "key": "MIL", "iata": "MIL", "airports": ["MXP", "LIN", "BGY"],
+      "city": "Milan", "country": "Italy", "flag": "🇮🇹", "region": "europe",
+      "tier": 2, "baseline_inr": 46000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "visa_required",
+        "note": "Schengen visa (€90, VFS appointment) — plan ~3-4 weeks.",
+        "check": "https://www.google.com/search?q=Schengen+visa+India+requirements"
+      }
+    },
+    {
+      "key": "VIE", "iata": "VIE", "airports": ["VIE"],
+      "city": "Vienna", "country": "Austria", "flag": "🇦🇹", "region": "europe",
+      "tier": 2, "baseline_inr": 48000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "visa_required",
+        "note": "Schengen visa (€90, VFS appointment) — plan ~3-4 weeks.",
+        "check": "https://www.google.com/search?q=Schengen+visa+India+requirements"
+      }
+    },
+    {
+      "key": "MAD", "iata": "MAD", "airports": ["MAD"],
+      "city": "Madrid", "country": "Spain", "flag": "🇪🇸", "region": "europe",
+      "tier": 2, "baseline_inr": 50000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "visa_required",
+        "note": "Schengen visa (€90, VFS appointment) — plan ~3-4 weeks.",
+        "check": "https://www.google.com/search?q=Schengen+visa+India+requirements"
+      }
+    },
+    {
+      "key": "ATH", "iata": "ATH", "airports": ["ATH"],
+      "city": "Athens", "country": "Greece", "flag": "🇬🇷", "region": "europe",
+      "tier": 2, "baseline_inr": 45000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "visa_required",
+        "note": "Schengen visa (€90, VFS appointment) — plan ~3-4 weeks.",
+        "check": "https://www.google.com/search?q=Schengen+visa+India+requirements"
+      }
+    },
+    {
+      "key": "CAI", "iata": "CAI", "airports": ["CAI"],
+      "city": "Cairo", "country": "Egypt", "flag": "🇪🇬", "region": "africa",
+      "tier": 2, "baseline_inr": 32000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "evisa",
+        "note": "e-Visa; visa on arrival possible with a valid US/UK/Schengen visa — verify before booking.",
+        "check": "https://www.google.com/search?q=Egypt+visa+Indian+passport"
+      }
+    },
+    {
+      "key": "AMM", "iata": "AMM", "airports": ["AMM"],
+      "city": "Amman", "country": "Jordan", "flag": "🇯🇴", "region": "gulf",
+      "tier": 2, "baseline_inr": 45000, "hours_direct": 5.5,
+      "direct_carriers": ["RJ"],
+      "visa": {
+        "status": "voa",
+        "note": "Visa on arrival (40 JOD); buy the Jordan Pass (from 70 JOD) to waive the fee + 40 sites.",
+        "check": "https://jordanpass.jo"
+      }
+    },
+    {
+      "key": "NBO", "iata": "NBO", "airports": ["NBO"],
+      "city": "Nairobi", "country": "Kenya", "flag": "🇰🇪", "region": "africa",
+      "tier": 2, "baseline_inr": 38000, "hours_direct": 6.8,
+      "direct_carriers": ["KQ"],
+      "visa": {
+        "status": "eta",
+        "note": "Kenya eTA ~$30 — quick online approval before flying.",
+        "check": "https://www.etakenya.go.ke"
+      }
+    },
+    {
+      "key": "MRU", "iata": "MRU", "airports": ["MRU"],
+      "city": "Mauritius", "country": "Mauritius", "flag": "🇲🇺", "region": "africa",
+      "tier": 2, "baseline_inr": 42000, "hours_direct": 7.5,
+      "direct_carriers": ["MK"],
+      "visa": {
+        "status": "visa_free",
+        "note": "Visa-free 90 days (stamp on arrival); show hotel booking + return ticket.",
+        "check": "https://www.google.com/search?q=Mauritius+visa+Indian+passport"
+      }
+    },
+    {
+      "key": "SEZ", "iata": "SEZ", "airports": ["SEZ"],
+      "city": "Mahé (Seychelles)", "country": "Seychelles", "flag": "🇸🇨", "region": "africa",
+      "tier": 2, "baseline_inr": 45000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "visa_free",
+        "note": "Visa-free 90 days; cheap Travel Authorization (€10-70) must be done online.",
+        "check": "https://seychelles.govtas.com"
+      }
+    },
+    {
+      "key": "RUH", "iata": "RUH", "airports": ["RUH"],
+      "city": "Riyadh", "country": "Saudi Arabia", "flag": "🇸🇦", "region": "gulf",
+      "tier": 2, "baseline_inr": 35000, "hours_direct": 4.8,
+      "direct_carriers": ["SV"],
+      "visa": {
+        "status": "evisa",
+        "note": "Tourist e-Visa (incl. insurance) — now open to Indians, ~SAR 445.",
+        "check": "https://www.google.com/search?q=Saudi+Arabia+eVisa+Indian+passport"
+      }
+    },
+    {
+      "key": "ADD", "iata": "ADD", "airports": ["ADD"],
+      "city": "Addis Ababa", "country": "Ethiopia", "flag": "🇪🇹", "region": "africa",
+      "tier": 3, "baseline_inr": 42000, "hours_direct": 6.5,
+      "direct_carriers": ["ET"],
+      "visa": {
+        "status": "voa",
+        "note": "Visa on arrival (30 days, tourism) at Addis Bole airport — fee applies.",
+        "check": "https://www.google.com/search?q=Ethiopia+visa+on+arrival+Indian+passport"
+      }
+    },
+    {
+      "key": "KGL", "iata": "KGL", "airports": ["KGL"],
+      "city": "Kigali", "country": "Rwanda", "flag": "🇷🇼", "region": "africa",
+      "tier": 3, "baseline_inr": 48000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "visa_free",
+        "note": "Visa-free 30 days per the MEA list (Feb 2026).",
+        "check": "https://www.google.com/search?q=Rwanda+visa+Indian+passport"
+      }
+    },
+    {
+      "key": "DAR", "iata": "DAR", "airports": ["DAR"],
+      "city": "Dar es Salaam", "country": "Tanzania", "flag": "🇹🇿", "region": "africa",
+      "tier": 3, "baseline_inr": 45000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "voa",
+        "note": "Visa on arrival $50 (or e-visa ahead).",
+        "check": "https://www.google.com/search?q=Tanzania+visa+Indian+passport"
+      }
+    },
+    {
+      "key": "JNB", "iata": "JNB", "airports": ["JNB"],
+      "city": "Johannesburg", "country": "South Africa", "flag": "🇿🇦", "region": "africa",
+      "tier": 3, "baseline_inr": 50000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "visa_required",
+        "note": "Visitor visa required — apply well ahead.",
+        "check": "https://www.google.com/search?q=South+Africa+visa+Indian+passport"
+      }
+    },
+    {
+      "key": "SVO", "iata": "SVO", "airports": ["SVO"],
+      "city": "Moscow", "country": "Russia", "flag": "🇷🇺", "region": "europe",
+      "tier": 3, "baseline_inr": 45000, "hours_direct": 6.3,
+      "direct_carriers": ["SU"],
+      "visa": {
+        "status": "evisa",
+        "note": "Unified e-Visa ~$50, ~4 days.",
+        "check": "https://www.google.com/search?q=Russia+eVisa+Indian+passport"
+      }
+    },
+    {
+      "key": "PEK", "iata": "BJS", "airports": ["PEK", "PKX"],
+      "city": "Beijing", "country": "China", "flag": "🇨🇳", "region": "east_asia",
+      "tier": 3, "baseline_inr": 40000, "hours_direct": 6.3,
+      "direct_carriers": ["CA"],
+      "visa": {
+        "status": "visa_required",
+        "note": "Visitor visa required ( embassy / CVASC).",
+        "check": "https://www.google.com/search?q=China+visa+Indian+passport"
+      }
+    },
+    {
+      "key": "PVG", "iata": "SHA", "airports": ["PVG", "SHA"],
+      "city": "Shanghai", "country": "China", "flag": "🇨🇳", "region": "east_asia",
+      "tier": 3, "baseline_inr": 40000, "hours_direct": 6.0,
+      "direct_carriers": ["MU"],
+      "visa": {
+        "status": "visa_required",
+        "note": "Visitor visa required (embassy / CVASC).",
+        "check": "https://www.google.com/search?q=China+visa+Indian+passport"
+      }
+    },
+    {
+      "key": "CAN", "iata": "CAN", "airports": ["CAN"],
+      "city": "Guangzhou", "country": "China", "flag": "🇨🇳", "region": "east_asia",
+      "tier": 3, "baseline_inr": 42000, "hours_direct": 5.6,
+      "direct_carriers": ["CZ"],
+      "visa": {
+        "status": "visa_required",
+        "note": "Visitor visa required (embassy / CVASC).",
+        "check": "https://www.google.com/search?q=China+visa+Indian+passport"
+      }
+    },
+    {
+      "key": "NYC", "iata": "NYC", "airports": ["JFK", "EWR", "LGA"],
+      "city": "New York", "country": "United States", "flag": "🇺🇸", "region": "americas",
+      "tier": 3, "baseline_inr": 72000, "hours_direct": 15.0,
+      "direct_carriers": ["AI"],
+      "visa": {
+        "status": "visa_required",
+        "note": "B1/B2 visa needed (interview waiver may apply for renewals).",
+        "check": "https://www.google.com/search?q=US+B1+B2+visa+India"
+      }
+    },
+    {
+      "key": "ORD", "iata": "ORD", "airports": ["ORD"],
+      "city": "Chicago", "country": "United States", "flag": "🇺🇸", "region": "americas",
+      "tier": 3, "baseline_inr": 72000, "hours_direct": 15.0,
+      "direct_carriers": ["AI"],
+      "visa": {
+        "status": "visa_required",
+        "note": "B1/B2 visa needed (interview waiver may apply for renewals).",
+        "check": "https://www.google.com/search?q=US+B1+B2+visa+India"
+      }
+    },
+    {
+      "key": "SFO", "iata": "SFO", "airports": ["SFO"],
+      "city": "San Francisco", "country": "United States", "flag": "🇺🇸", "region": "americas",
+      "tier": 3, "baseline_inr": 75000, "hours_direct": 15.7,
+      "direct_carriers": ["AI"],
+      "visa": {
+        "status": "visa_required",
+        "note": "B1/B2 visa needed (interview waiver may apply for renewals).",
+        "check": "https://www.google.com/search?q=US+B1+B2+visa+India"
+      }
+    },
+    {
+      "key": "YYZ", "iata": "YYZ", "airports": ["YYZ"],
+      "city": "Toronto", "country": "Canada", "flag": "🇨🇦", "region": "americas",
+      "tier": 3, "baseline_inr": 85000, "hours_direct": 14.5,
+      "direct_carriers": ["AC"],
+      "visa": {
+        "status": "visa_required",
+        "note": "Visitor visa required — apply well ahead.",
+        "check": "https://www.google.com/search?q=Canada+visitor+visa+India"
+      }
+    },
+    {
+      "key": "SYD", "iata": "SYD", "airports": ["SYD"],
+      "city": "Sydney", "country": "Australia", "flag": "🇦🇺", "region": "oceania",
+      "tier": 3, "baseline_inr": 72000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "visa_required",
+        "note": "Visitor visa (subclass 600) — apply well ahead.",
+        "check": "https://www.google.com/search?q=Australia+visitor+visa+India"
+      }
+    },
+    {
+      "key": "MEL", "iata": "MEL", "airports": ["MEL"],
+      "city": "Melbourne", "country": "Australia", "flag": "🇦🇺", "region": "oceania",
+      "tier": 3, "baseline_inr": 74000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "visa_required",
+        "note": "Visitor visa (subclass 600) — apply well ahead.",
+        "check": "https://www.google.com/search?q=Australia+visitor+visa+India"
+      }
+    },
+    {
+      "key": "MNL", "iata": "MNL", "airports": ["MNL"],
+      "city": "Manila", "country": "Philippines", "flag": "🇵🇭", "region": "se_asia",
+      "tier": 3, "baseline_inr": 32000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "visa_free",
+        "note": "Visa-free 14 days with conditions (hotel + return ticket + funds); 30 days with a valid US/UK/Schengen/Japan visa.",
+        "check": "https://www.google.com/search?q=Philippines+visa+Indian+passport"
+      }
+    },
+    {
+      "key": "TPE", "iata": "TPE", "airports": ["TPE"],
+      "city": "Taipei", "country": "Taiwan", "flag": "🇹🇼", "region": "east_asia",
+      "tier": 3, "baseline_inr": 35000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "evisa",
+        "note": "Free Travel Authorization Certificate online if you hold a valid/expired (<10 yr) US, UK, Japan, Korea, Canada or Schengen visa.",
+        "check": "https://www.google.com/search?q=Taiwan+Travel+Authorization+Certificate+Indian"
+      }
+    },
+    {
+      "key": "BAH", "iata": "BAH", "airports": ["BAH"],
+      "city": "Manama", "country": "Bahrain", "flag": "🇧🇭", "region": "gulf",
+      "tier": 3, "baseline_inr": 28000, "hours_direct": 3.9,
+      "direct_carriers": ["GF"],
+      "visa": {
+        "status": "evisa",
+        "note": "e-Visa easy; visa on arrival also available for Indians — verify.",
+        "check": "https://www.google.com/search?q=Bahrain+visa+Indian+passport"
+      }
+    },
+    {
+      "key": "WAW", "iata": "WAW", "airports": ["WAW"],
+      "city": "Warsaw", "country": "Poland", "flag": "🇵🇱", "region": "europe",
+      "tier": 3, "baseline_inr": 44000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "visa_required",
+        "note": "Schengen visa (€90, VFS appointment) — plan ~3-4 weeks.",
+        "check": "https://www.google.com/search?q=Schengen+visa+India+requirements"
+      }
+    },
+    {
+      "key": "FRU", "iata": "FRU", "airports": ["FRU"],
+      "city": "Bishkek", "country": "Kyrgyzstan", "flag": "🇰🇬", "region": "central_asia",
+      "tier": 3, "baseline_inr": 38000, "hours_direct": null,
+      "direct_carriers": [],
+      "visa": {
+        "status": "evisa",
+        "note": "e-Visa; visa-free 7 days if you hold a valid US/UK/Schengen visa (arriving by air at Bishkek).",
+        "check": "https://www.google.com/search?q=Kyrgyzstan+visa+Indian+passport"
+      }
+    }
+  ]
+}

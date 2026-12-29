@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEAL — daily flight deals from Delhi (DEL)</title>
+<meta name="description" content="DEAL: DEL is Delhi's airport code — insert an A and you get DEAL. Daily airline-direct flight deals from New Delhi, classified by discount, on a world map. London watch, visa-easy destinations, WhatsApp sharing.">
+<meta property="og:title" content="DEAL — flight deals from Delhi (DEL + A)">
+<meta property="og:description" content="Airline-direct deals from DEL, classified by discount band, on a world map. Direct flights first. London watch. Visa-easy bonus.">
+<meta property="og:image" content="og.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="61" height="61" rx="15" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+      <rect x="31.5" y="13" width="15" height="38" rx="3.5" fill="#f59e0b" opacity=".22"/>
+      <text x="13" y="41" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="18" fill="#e2e8f0">D</text>
+      <text x="25.5" y="41" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="18" fill="#e2e8f0">E</text>
+      <text x="39.5" y="41" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="20" fill="#f59e0b">A</text>
+      <text x="53.5" y="41" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="18" fill="#e2e8f0">L</text>
+    </svg>
+    <div>
+      <h1 class="wordmark">DE<span class="a">A</span>L <span class="wm-sub">radar</span></h1>
+      <div class="sub" id="tagline">DEL + A = DEAL · daily airline-direct deals from New Delhi</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <div class="hdr-badges">
+      <span id="mode-badge" class="pill"></span>
+      <div class="updated" id="updated"></div>
+    </div>
+    <div class="hdr-btns">
+      <button class="btn small" id="btn-share-site" title="Share this site on WhatsApp">📤 Share site</button>
+      <button class="btn small" id="btn-settings" title="Settings">⚙️</button>
+      <button class="btn small" id="btn-about" title="How this works">❓</button>
+    </div>
+  </div>
+</header>
+
+<div id="banner"></div>
+
+<nav class="controls" id="controls">
+  <input type="search" id="search" placeholder="Search city, country, airline…" autocomplete="off">
+  <div class="chips" id="chips">
+    <button class="chip" id="chip-epic">🔥 Epic only</button>
+    <button class="chip" id="chip-london">🇬🇧 London</button>
+    <button class="chip" id="chip-visa">🛂 Visa-easy</button>
+    <button class="chip" id="chip-direct">⚡ Direct only</button>
+    <button class="chip" id="chip-nearby">🚆 Nearby airports</button>
+  </div>
+  <select id="month-select" aria-label="Departure month"></select>
+  <select id="sort-select" aria-label="Sort deals">
+    <option value="score">Sort: Best first</option>
+    <option value="savings">Sort: Biggest discount</option>
+    <option value="price">Sort: Cheapest</option>
+    <option value="date">Sort: Soonest departure</option>
+  </select>
+</nav>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="map-section">
+  <div class="sec-head">
+    <h2>🗺️ Where the deals are</h2>
+    <div class="map-legend" id="map-legend"></div>
+  </div>
+  <div class="map-wrap" id="map-wrap">
+    <svg id="worldmap" viewBox="0 0 720 360" role="img" aria-label="World map of deals from Delhi">
+      <g id="map-land"></g>
+      <g id="map-layer"></g>
+    </svg>
+    <div id="map-tip" class="map-tip" hidden></div>
+  </div>
+  <p class="map-note">Arcs show deal sectors from Delhi, coloured by discount band · grey dots are sectors scanned today with no qualifying deal · tap a destination to open its deal.</p>
+</section>
+
+<section class="deals-section" id="sec-top">
+  <div class="sec-head"><h2>🔥 Top deals today</h2><span class="sec-count"></span></div>
+  <div class="cards"></div>
+  <div class="sec-empty"></div>
+</section>
+
+<section class="deals-section" id="sec-london">
+  <div class="sec-head"><h2>🇬🇧 London watch</h2><span class="sec-count"></span></div>
+  <div class="cards"></div>
+  <div class="sec-empty"></div>
+</section>
+
+<section class="deals-section" id="sec-visa">
+  <div class="sec-head"><h2>🛂 Visa-easy destinations <small>(visa-free · on-arrival · eTA)</small></h2><span class="sec-count"></span></div>
+  <div class="cards"></div>
+  <div class="sec-empty"></div>
+</section>
+
+<section class="deals-section" id="sec-nearby" hidden>
+  <div class="sec-head"><h2>🚆 Nearby-airport deals <small>(ground transfer cost included)</small></h2><span class="sec-count"></span></div>
+  <div class="cards"></div>
+  <div class="sec-empty"></div>
+</section>
+
+<section class="deals-section" id="sec-table">
+  <div class="sec-head"><h2>📊 All sectors scanned today</h2><span class="sec-count"></span></div>
+  <div class="table-wrap">
+    <table class="deals-table" id="deals-table">
+      <thead>
+        <tr>
+          <th>Destination</th>
+          <th class="col-best">Best ₹/pp</th>
+          <th class="col-direct">Direct ₹/pp</th>
+          <th class="col-gap">vs usual</th>
+          <th class="col-visa">Visa</th>
+          <th class="col-low">Lowest 30d</th>
+          <th class="col-view"></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<footer id="footer"></footer>
+
+<div id="modal-root"></div>
+<div id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
