@@ -81,7 +81,7 @@ a { color: var(--brand); }
 .logo { width: 46px; height: 46px; flex: none; }
 .brand h1 { font-size: 26px; letter-spacing: .01em; }
 .wordmark { font-size: 26px; font-weight: 800; letter-spacing: .01em; line-height: 1.15; }
-.wordmark .a { color: var(--great); }
+.wordmark .a { color: var(--great); font-size: .74em; display: inline-block; transform: rotate(-9deg); margin: 0 -1px; }
 .wordmark .wm-sub { color: var(--muted); font-weight: 600; font-size: 15px; letter-spacing: .14em; }
 .sub { color: var(--muted); font-size: 12.5px; }
 .hdr-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }

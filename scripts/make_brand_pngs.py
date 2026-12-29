@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Render DEAL brand PNGs (og card, favicon, apple-touch-icon) with Pillow.
 
-DEAL = DEL (Delhi's airport code) with an A inserted — D E [A] L.
+DEAL = DEL (Delhi's airport code) with an A squeezing itself in:
+D, E, L are uniform in one font & size; the A is smaller, amber and
+slightly rotated — wedged in between the E and the L.
 Run from repo root:  python3 scripts/make_brand_pngs.py
 """
 
@@ -20,8 +22,8 @@ GREEN = (52, 211, 153)
 ROSE = (251, 113, 133)
 AMBER_BRIGHT = (251, 191, 36)
 GREEN_BRIGHT = (74, 222, 128)
-SLOT_BLEND = (66, 53, 35)        # 22% amber over navy
 RING_BLEND = (36, 43, 92)        # 25% indigo over navy
+A_TILT = -10                     # degrees, the "squeezing in" lean
 
 FONT_CANDIDATES = [
     "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
@@ -41,14 +43,24 @@ def load_font(size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.load_default()
 
 
-def wordmark(draw, centers, baseline, size, a_size, fill=OFFWHITE, a_fill=AMBER):
-    """Draw D E [A] L with the A highlighted. centers = (d, e, a, l) x positions."""
+def tilted_a(im: Image.Image, center: tuple[float, float], size: int,
+             fill: tuple = AMBER, angle: float = A_TILT) -> None:
+    """Draw the small, rotated A pasted at an optical center."""
     f = load_font(size)
-    fa = load_font(a_size)
-    draw.text((centers[0], baseline), "D", font=f, fill=fill, anchor="ms")
-    draw.text((centers[1], baseline), "E", font=f, fill=fill, anchor="ms")
-    draw.text((centers[2], baseline), "A", font=fa, fill=a_fill, anchor="ms")
-    draw.text((centers[3], baseline), "L", font=f, fill=fill, anchor="ms")
+    tile = Image.new("RGBA", (size * 3, size * 3), (0, 0, 0, 0))
+    d = ImageDraw.Draw(tile)
+    d.text((tile.width / 2, tile.height / 2 + size * 0.55), "A",
+           font=f, fill=fill, anchor="ms")
+    tile = tile.rotate(angle, resample=Image.BICUBIC, expand=True)
+    im.paste(tile, (int(center[0] - tile.width / 2),
+                    int(center[1] - tile.height / 2)), tile)
+
+
+def del_letters(draw, centers, baseline, size, fill=OFFWHITE):
+    """Uniform D E L — one font, one size."""
+    f = load_font(size)
+    for ch, x in zip("DEL", centers):
+        draw.text((x, baseline), ch, font=f, fill=fill, anchor="ms")
 
 
 def make_og() -> None:
@@ -57,13 +69,15 @@ def make_og() -> None:
 
     # radar rings emanating from the A
     for r in (180, 300, 430):
-        d.ellipse([710 - r, 300 - r, 710 + r, 300 + r], outline=RING_BLEND, width=2)
-    d.ellipse([702, 112, 718, 128], fill=AMBER)
-    d.ellipse([1002, 292, 1018, 308], fill=INDIGO)
-    d.ellipse([702, 502, 718, 518], fill=GREEN)
+        d.ellipse([700 - r, 300 - r, 700 + r, 300 + r], outline=RING_BLEND, width=2)
+    d.ellipse([692, 112, 708, 128], fill=AMBER)
+    d.ellipse([992, 292, 1008, 308], fill=INDIGO)
+    d.ellipse([692, 502, 708, 518], fill=GREEN)
 
-    d.text((710, 172), "DEL + A", font=load_font(34), fill=AMBER, anchor="ms")
-    wordmark(d, (340, 521, 710, 884), 372, 200, 218)
+    d.text((700, 172), "DEL + A", font=load_font(34), fill=AMBER, anchor="ms")
+
+    del_letters(d, (385, 567, 831), 372, 200)          # D E L uniform
+    tilted_a(im, (700, 300), 135)                      # the A squeezes in
     d.text((600, 452), "daily airline-direct flight deals from Delhi (DEL)",
            font=load_font(34), fill=GRAY, anchor="ms")
 
@@ -91,12 +105,10 @@ def badge(size: int) -> Image.Image:
     d = ImageDraw.Draw(im)
     s = size / 512
     d.rounded_rectangle([12 * s, 12 * s, size - 12 * s, size - 12 * s],
-                        radius=120 * s, fill=NAVY, outline=NAVY_EDGE, width=max(6, int(12 * s)))
-    # flip-board slot behind the inserted A
-    d.rounded_rectangle([250 * s, 104 * s, 374 * s, 408 * s],
-                        radius=28 * s, fill=SLOT_BLEND)
-    wordmark(d, (96 * s, 196 * s, 312 * s, 424 * s), 320 * s,
-             int(144 * s), int(160 * s))
+                        radius=120 * s, fill=NAVY, outline=NAVY_EDGE,
+                        width=max(6, int(12 * s)))
+    del_letters(d, (114 * s, 214 * s, 398 * s), 320 * s, int(144 * s))   # D E L
+    tilted_a(im, (303 * s, 268 * s), max(24, int(98 * s)))               # A wedged in
     return im
 
 
