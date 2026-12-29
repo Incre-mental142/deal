@@ -25,7 +25,8 @@ The daily commit also keeps GitHub's scheduler alive (it disables cron workflows
 | Preference | How it's implemented |
 |---|---|
 | Direct flights first | Direct gets a ranking bonus + "Direct ✈️" chips; 2+ stops never shown |
-| London priority | Scanned every day (3 date windows), dedicated "London watch" section |
+| Domestic vs international | **Scope switch** at the top of the site (All / 🇮🇳 Domestic / 🌍 International) — the map, cards, KPIs and table all respect it. ~19 domestic sectors watched: Goa, Mumbai, Bengaluru, Chennai, Kolkata, Hyderabad, Kochi, Pune, Ahmedabad, Jaipur, Udaipur, Varanasi, Dehradun, Amritsar, Srinagar, Leh, Guwahati, Bagdogra, Port Blair |
+| London priority | Daily dedicated fare checks (3 date windows) — London sits among the international deals, no special call-out |
 | Visa-easy destinations | visa-free / visa-on-arrival / eTA destinations get a ranking bonus + dedicated section + map emphasis |
 | Nearby airports (optional) | Ground transfer cost for two (train/car) is added to the fare before judging a deal. Ships **disabled**; flip `"enabled": true` in the config |
 | Trip profile | Round-trip economy, per-person price (×2 for two shown), departures 1–3 months out, 4–8 nights short-haul / 7–11 long-haul |
@@ -66,7 +67,7 @@ Send the link to your wife / family — the ⚙️ settings gear on the site let
 ## Daily operation
 
 - **Schedule:** 00:30 UTC = 06:00 IST daily (GitHub may add a few minutes' jitter).
-- **Sweep:** Travelpayouts mode covers every watched sector daily in one bulk sweep (~13 spaced API calls — London watch gets its own dedicated call). Tier rotation only applies to legacy per-sector providers.
+- **Sweep:** Travelpayouts mode covers every watched sector daily in one bulk sweep (~13 spaced API calls — London gets its own dedicated call). Tier rotation only applies to legacy per-sector providers.
 - **Manual runs:** Actions → *Daily deal scan* → Run workflow (`--wide` full sweep for per-sector providers; `--only LON,DXB` for deep-dives via `run_scan.py`).
 - **Resilience:** three merged cache sources (bulk v3 + destination-specific + classic cheap/direct) so a briefly-empty cache never blanks the radar. If a scan fails, the site shows a ⏰ staleness banner (>30h) and the last good data stays. Partial scans are flagged too.
 

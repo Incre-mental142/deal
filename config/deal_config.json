@@ -53,7 +53,10 @@
     }
   ],
   "scan": {
-    "horizon_days": [32, 92],
+    "horizon_days": [
+      32,
+      92
+    ],
     "date_pairs_per_dest": 2,
     "london_date_pairs": 3,
     "max_api_calls_per_day": 55,
@@ -61,17 +64,55 @@
     "max_layover_hours": 14,
     "min_layover_minutes": 60,
     "nights_by_region": {
-      "south_asia": [4, 7],
-      "se_asia": [4, 8],
-      "gulf": [4, 7],
-      "central_asia": [5, 8],
-      "east_asia": [5, 9],
-      "africa": [6, 10],
-      "europe": [7, 11],
-      "americas": [7, 12],
-      "oceania": [7, 12]
+      "domestic": [
+        2,
+        10
+      ],
+      "south_asia": [
+        4,
+        7
+      ],
+      "se_asia": [
+        4,
+        8
+      ],
+      "gulf": [
+        4,
+        7
+      ],
+      "central_asia": [
+        5,
+        8
+      ],
+      "east_asia": [
+        5,
+        9
+      ],
+      "africa": [
+        6,
+        10
+      ],
+      "europe": [
+        7,
+        11
+      ],
+      "americas": [
+        7,
+        12
+      ],
+      "oceania": [
+        7,
+        12
+      ]
     },
-    "depart_hour_choices": ["06:20", "09:45", "13:10", "15:50", "19:35", "23:05"]
+    "depart_hour_choices": [
+      "06:20",
+      "09:45",
+      "13:10",
+      "15:50",
+      "19:35",
+      "23:05"
+    ]
   },
   "scoring": {
     "min_raw_savings_pct": 15,
@@ -94,10 +135,25 @@
   },
   "destinations": [
     {
-      "key": "LON", "iata": "LON", "airports": ["LHR", "LGW", "STN"],
-      "city": "London", "country": "United Kingdom", "flag": "🇬🇧", "region": "europe",
-      "tier": 0, "baseline_inr": 52000, "hours_direct": 9.3,
-      "direct_carriers": ["AI", "VS"], "is_london": true,
+      "key": "LON",
+      "iata": "LON",
+      "airports": [
+        "LHR",
+        "LGW",
+        "STN"
+      ],
+      "city": "London",
+      "country": "United Kingdom",
+      "flag": "🇬🇧",
+      "region": "europe",
+      "tier": 0,
+      "baseline_inr": 52000,
+      "hours_direct": 9.3,
+      "direct_carriers": [
+        "AI",
+        "VS"
+      ],
+      "is_london": true,
       "visa": {
         "status": "visa_required",
         "note": "Standard Visitor visa £135 (6 months; apply ~3 weeks ahead via VFS). UK ETA does not apply to Indians.",
@@ -105,10 +161,23 @@
       }
     },
     {
-      "key": "DXB", "iata": "DXB", "airports": ["DXB"],
-      "city": "Dubai", "country": "United Arab Emirates", "flag": "🇦🇪", "region": "gulf",
-      "tier": 1, "baseline_inr": 26000, "hours_direct": 3.6,
-      "direct_carriers": ["AI", "EK", "FZ"],
+      "key": "DXB",
+      "iata": "DXB",
+      "airports": [
+        "DXB"
+      ],
+      "city": "Dubai",
+      "country": "United Arab Emirates",
+      "flag": "🇦🇪",
+      "region": "gulf",
+      "tier": 1,
+      "baseline_inr": 26000,
+      "hours_direct": 3.6,
+      "direct_carriers": [
+        "AI",
+        "EK",
+        "FZ"
+      ],
       "visa": {
         "status": "evisa",
         "note": "e-Visa easy (~₹7,000, 3-4 days). Visa on arrival if you hold a valid US/UK/EU visa or Green Card.",
@@ -116,10 +185,23 @@
       }
     },
     {
-      "key": "BKK", "iata": "BKK", "airports": ["BKK", "DMK"],
-      "city": "Bangkok", "country": "Thailand", "flag": "🇹🇭", "region": "se_asia",
-      "tier": 1, "baseline_inr": 21000, "hours_direct": 4.1,
-      "direct_carriers": ["AI", "TG"],
+      "key": "BKK",
+      "iata": "BKK",
+      "airports": [
+        "BKK",
+        "DMK"
+      ],
+      "city": "Bangkok",
+      "country": "Thailand",
+      "flag": "🇹🇭",
+      "region": "se_asia",
+      "tier": 1,
+      "baseline_inr": 21000,
+      "hours_direct": 4.1,
+      "direct_carriers": [
+        "AI",
+        "TG"
+      ],
       "visa": {
         "status": "visa_free",
         "note": "Visa-free 30 days (cut from 60 in Sep 2026). Fill the TDAC arrival card online before landing.",
@@ -127,10 +209,22 @@
       }
     },
     {
-      "key": "SIN", "iata": "SIN", "airports": ["SIN"],
-      "city": "Singapore", "country": "Singapore", "flag": "🇸🇬", "region": "se_asia",
-      "tier": 1, "baseline_inr": 30000, "hours_direct": 5.7,
-      "direct_carriers": ["AI", "SQ"],
+      "key": "SIN",
+      "iata": "SIN",
+      "airports": [
+        "SIN"
+      ],
+      "city": "Singapore",
+      "country": "Singapore",
+      "flag": "🇸🇬",
+      "region": "se_asia",
+      "tier": 1,
+      "baseline_inr": 30000,
+      "hours_direct": 5.7,
+      "direct_carriers": [
+        "AI",
+        "SQ"
+      ],
       "visa": {
         "status": "evisa",
         "note": "e-Visa via authorised agents; 96-hour visa-free transit (VIFFT) possible on some routings.",
@@ -138,10 +232,21 @@
       }
     },
     {
-      "key": "MLE", "iata": "MLE", "airports": ["MLE"],
-      "city": "Malé (Maldives)", "country": "Maldives", "flag": "🇲🇻", "region": "south_asia",
-      "tier": 1, "baseline_inr": 30000, "hours_direct": 4.4,
-      "direct_carriers": ["AI"],
+      "key": "MLE",
+      "iata": "MLE",
+      "airports": [
+        "MLE"
+      ],
+      "city": "Malé (Maldives)",
+      "country": "Maldives",
+      "flag": "🇲🇻",
+      "region": "south_asia",
+      "tier": 1,
+      "baseline_inr": 30000,
+      "hours_direct": 4.4,
+      "direct_carriers": [
+        "AI"
+      ],
       "visa": {
         "status": "visa_free",
         "note": "Free visa on arrival, up to 90 days. Fill the IMUGA traveller declaration online before arrival.",
@@ -149,10 +254,21 @@
       }
     },
     {
-      "key": "KTM", "iata": "KTM", "airports": ["KTM"],
-      "city": "Kathmandu", "country": "Nepal", "flag": "🇳🇵", "region": "south_asia",
-      "tier": 1, "baseline_inr": 12000, "hours_direct": 1.5,
-      "direct_carriers": ["AI"],
+      "key": "KTM",
+      "iata": "KTM",
+      "airports": [
+        "KTM"
+      ],
+      "city": "Kathmandu",
+      "country": "Nepal",
+      "flag": "🇳🇵",
+      "region": "south_asia",
+      "tier": 1,
+      "baseline_inr": 12000,
+      "hours_direct": 1.5,
+      "direct_carriers": [
+        "AI"
+      ],
       "visa": {
         "status": "visa_free",
         "note": "No visa needed — passport (or even Voter ID) works for Indians.",
@@ -160,10 +276,22 @@
       }
     },
     {
-      "key": "CMB", "iata": "CMB", "airports": ["CMB"],
-      "city": "Colombo", "country": "Sri Lanka", "flag": "🇱🇰", "region": "south_asia",
-      "tier": 1, "baseline_inr": 17000, "hours_direct": 3.6,
-      "direct_carriers": ["AI", "UL"],
+      "key": "CMB",
+      "iata": "CMB",
+      "airports": [
+        "CMB"
+      ],
+      "city": "Colombo",
+      "country": "Sri Lanka",
+      "flag": "🇱🇰",
+      "region": "south_asia",
+      "tier": 1,
+      "baseline_inr": 17000,
+      "hours_direct": 3.6,
+      "direct_carriers": [
+        "AI",
+        "UL"
+      ],
       "visa": {
         "status": "eta",
         "note": "Free ETA (30 days, double entry) since May 2026 — apply on eta.gov.lk; airlines check it at boarding.",
@@ -171,10 +299,21 @@
       }
     },
     {
-      "key": "KUL", "iata": "KUL", "airports": ["KUL"],
-      "city": "Kuala Lumpur", "country": "Malaysia", "flag": "🇲🇾", "region": "se_asia",
-      "tier": 1, "baseline_inr": 24000, "hours_direct": 5.3,
-      "direct_carriers": ["MH"],
+      "key": "KUL",
+      "iata": "KUL",
+      "airports": [
+        "KUL"
+      ],
+      "city": "Kuala Lumpur",
+      "country": "Malaysia",
+      "flag": "🇲🇾",
+      "region": "se_asia",
+      "tier": 1,
+      "baseline_inr": 24000,
+      "hours_direct": 5.3,
+      "direct_carriers": [
+        "MH"
+      ],
       "visa": {
         "status": "visa_free",
         "note": "Visa-free 30 days only until 31 Dec 2026; eVISA needed from 1 Jan 2027. Fill the MDAC arrival card.",
@@ -182,9 +321,18 @@
       }
     },
     {
-      "key": "DPS", "iata": "DPS", "airports": ["DPS"],
-      "city": "Bali (Denpasar)", "country": "Indonesia", "flag": "🇮🇩", "region": "se_asia",
-      "tier": 1, "baseline_inr": 35000, "hours_direct": null,
+      "key": "DPS",
+      "iata": "DPS",
+      "airports": [
+        "DPS"
+      ],
+      "city": "Bali (Denpasar)",
+      "country": "Indonesia",
+      "flag": "🇮🇩",
+      "region": "se_asia",
+      "tier": 1,
+      "baseline_inr": 35000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "voa",
@@ -193,10 +341,23 @@
       }
     },
     {
-      "key": "IST", "iata": "IST", "airports": ["IST", "SAW"],
-      "city": "Istanbul", "country": "Türkiye", "flag": "🇹🇷", "region": "europe",
-      "tier": 1, "baseline_inr": 40000, "hours_direct": 6.0,
-      "direct_carriers": ["AI", "TK"],
+      "key": "IST",
+      "iata": "IST",
+      "airports": [
+        "IST",
+        "SAW"
+      ],
+      "city": "Istanbul",
+      "country": "Türkiye",
+      "flag": "🇹🇷",
+      "region": "europe",
+      "tier": 1,
+      "baseline_inr": 40000,
+      "hours_direct": 6.0,
+      "direct_carriers": [
+        "AI",
+        "TK"
+      ],
       "visa": {
         "status": "evisa",
         "note": "e-Visa ~$50 if you hold a valid US/UK/Schengen visa or residence; otherwise apply via embassy.",
@@ -204,10 +365,23 @@
       }
     },
     {
-      "key": "PAR", "iata": "PAR", "airports": ["CDG", "ORY"],
-      "city": "Paris", "country": "France", "flag": "🇫🇷", "region": "europe",
-      "tier": 2, "baseline_inr": 48000, "hours_direct": 9.0,
-      "direct_carriers": ["AI", "AF"],
+      "key": "PAR",
+      "iata": "PAR",
+      "airports": [
+        "CDG",
+        "ORY"
+      ],
+      "city": "Paris",
+      "country": "France",
+      "flag": "🇫🇷",
+      "region": "europe",
+      "tier": 2,
+      "baseline_inr": 48000,
+      "hours_direct": 9.0,
+      "direct_carriers": [
+        "AI",
+        "AF"
+      ],
       "visa": {
         "status": "visa_required",
         "note": "Schengen visa (€90, VFS appointment) — plan ~3-4 weeks; multi-entry often granted.",
@@ -215,10 +389,23 @@
       }
     },
     {
-      "key": "TYO", "iata": "TYO", "airports": ["HND", "NRT"],
-      "city": "Tokyo", "country": "Japan", "flag": "🇯🇵", "region": "east_asia",
-      "tier": 2, "baseline_inr": 62000, "hours_direct": 8.6,
-      "direct_carriers": ["AI", "JL"],
+      "key": "TYO",
+      "iata": "TYO",
+      "airports": [
+        "HND",
+        "NRT"
+      ],
+      "city": "Tokyo",
+      "country": "Japan",
+      "flag": "🇯🇵",
+      "region": "east_asia",
+      "tier": 2,
+      "baseline_inr": 62000,
+      "hours_direct": 8.6,
+      "direct_carriers": [
+        "AI",
+        "JL"
+      ],
       "visa": {
         "status": "evisa",
         "note": "Japan eVisa for Indian tourists (single entry) — apply online, ~5 working days.",
@@ -226,10 +413,21 @@
       }
     },
     {
-      "key": "AUH", "iata": "AUH", "airports": ["AUH"],
-      "city": "Abu Dhabi", "country": "United Arab Emirates", "flag": "🇦🇪", "region": "gulf",
-      "tier": 2, "baseline_inr": 27000, "hours_direct": 3.4,
-      "direct_carriers": ["EY"],
+      "key": "AUH",
+      "iata": "AUH",
+      "airports": [
+        "AUH"
+      ],
+      "city": "Abu Dhabi",
+      "country": "United Arab Emirates",
+      "flag": "🇦🇪",
+      "region": "gulf",
+      "tier": 2,
+      "baseline_inr": 27000,
+      "hours_direct": 3.4,
+      "direct_carriers": [
+        "EY"
+      ],
       "visa": {
         "status": "evisa",
         "note": "e-Visa easy; visa on arrival if you hold a valid US/UK/EU visa or Green Card.",
@@ -237,10 +435,21 @@
       }
     },
     {
-      "key": "DOH", "iata": "DOH", "airports": ["DOH"],
-      "city": "Doha", "country": "Qatar", "flag": "🇶🇦", "region": "gulf",
-      "tier": 2, "baseline_inr": 28000, "hours_direct": 3.9,
-      "direct_carriers": ["QR"],
+      "key": "DOH",
+      "iata": "DOH",
+      "airports": [
+        "DOH"
+      ],
+      "city": "Doha",
+      "country": "Qatar",
+      "flag": "🇶🇦",
+      "region": "gulf",
+      "tier": 2,
+      "baseline_inr": 28000,
+      "hours_direct": 3.9,
+      "direct_carriers": [
+        "QR"
+      ],
       "visa": {
         "status": "voa",
         "note": "Free visa on arrival if your hotel is booked via Discover Qatar; otherwise e-visa.",
@@ -248,10 +457,21 @@
       }
     },
     {
-      "key": "MCT", "iata": "MCT", "airports": ["MCT"],
-      "city": "Muscat", "country": "Oman", "flag": "🇴🇲", "region": "gulf",
-      "tier": 2, "baseline_inr": 26000, "hours_direct": 3.4,
-      "direct_carriers": ["WY"],
+      "key": "MCT",
+      "iata": "MCT",
+      "airports": [
+        "MCT"
+      ],
+      "city": "Muscat",
+      "country": "Oman",
+      "flag": "🇴🇲",
+      "region": "gulf",
+      "tier": 2,
+      "baseline_inr": 26000,
+      "hours_direct": 3.4,
+      "direct_carriers": [
+        "WY"
+      ],
       "visa": {
         "status": "evisa",
         "note": "e-Visa (14-day unsponsored) — quick online approval.",
@@ -259,10 +479,21 @@
       }
     },
     {
-      "key": "ALA", "iata": "ALA", "airports": ["ALA"],
-      "city": "Almaty", "country": "Kazakhstan", "flag": "🇰🇿", "region": "central_asia",
-      "tier": 2, "baseline_inr": 33000, "hours_direct": 3.6,
-      "direct_carriers": ["KC"],
+      "key": "ALA",
+      "iata": "ALA",
+      "airports": [
+        "ALA"
+      ],
+      "city": "Almaty",
+      "country": "Kazakhstan",
+      "flag": "🇰🇿",
+      "region": "central_asia",
+      "tier": 2,
+      "baseline_inr": 33000,
+      "hours_direct": 3.6,
+      "direct_carriers": [
+        "KC"
+      ],
       "visa": {
         "status": "visa_free",
         "note": "Visa-free 14 days, non-extendable (max 42 days in any 180).",
@@ -270,10 +501,21 @@
       }
     },
     {
-      "key": "TAS", "iata": "TAS", "airports": ["TAS"],
-      "city": "Tashkent", "country": "Uzbekistan", "flag": "🇺🇿", "region": "central_asia",
-      "tier": 2, "baseline_inr": 35000, "hours_direct": 2.8,
-      "direct_carriers": ["HY"],
+      "key": "TAS",
+      "iata": "TAS",
+      "airports": [
+        "TAS"
+      ],
+      "city": "Tashkent",
+      "country": "Uzbekistan",
+      "flag": "🇺🇿",
+      "region": "central_asia",
+      "tier": 2,
+      "baseline_inr": 35000,
+      "hours_direct": 2.8,
+      "direct_carriers": [
+        "HY"
+      ],
       "visa": {
         "status": "evisa",
         "note": "e-Visa ~$20, ~3 working days. Verify latest rules — some visa-free schemes for Indians exist.",
@@ -281,10 +523,21 @@
       }
     },
     {
-      "key": "GYD", "iata": "GYD", "airports": ["GYD"],
-      "city": "Baku", "country": "Azerbaijan", "flag": "🇦🇿", "region": "central_asia",
-      "tier": 2, "baseline_inr": 38000, "hours_direct": 4.7,
-      "direct_carriers": ["J2"],
+      "key": "GYD",
+      "iata": "GYD",
+      "airports": [
+        "GYD"
+      ],
+      "city": "Baku",
+      "country": "Azerbaijan",
+      "flag": "🇦🇿",
+      "region": "central_asia",
+      "tier": 2,
+      "baseline_inr": 38000,
+      "hours_direct": 4.7,
+      "direct_carriers": [
+        "J2"
+      ],
       "visa": {
         "status": "evisa",
         "note": "e-Visa ~$25, ~3 days — very easy.",
@@ -292,9 +545,18 @@
       }
     },
     {
-      "key": "TBS", "iata": "TBS", "airports": ["TBS"],
-      "city": "Tbilisi", "country": "Georgia", "flag": "🇬🇪", "region": "central_asia",
-      "tier": 2, "baseline_inr": 40000, "hours_direct": null,
+      "key": "TBS",
+      "iata": "TBS",
+      "airports": [
+        "TBS"
+      ],
+      "city": "Tbilisi",
+      "country": "Georgia",
+      "flag": "🇬🇪",
+      "region": "central_asia",
+      "tier": 2,
+      "baseline_inr": 40000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "evisa",
@@ -303,9 +565,18 @@
       }
     },
     {
-      "key": "EVN", "iata": "EVN", "airports": ["EVN"],
-      "city": "Yerevan", "country": "Armenia", "flag": "🇦🇲", "region": "central_asia",
-      "tier": 2, "baseline_inr": 42000, "hours_direct": null,
+      "key": "EVN",
+      "iata": "EVN",
+      "airports": [
+        "EVN"
+      ],
+      "city": "Yerevan",
+      "country": "Armenia",
+      "flag": "🇦🇲",
+      "region": "central_asia",
+      "tier": 2,
+      "baseline_inr": 42000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "evisa",
@@ -314,9 +585,18 @@
       }
     },
     {
-      "key": "CGK", "iata": "CGK", "airports": ["CGK"],
-      "city": "Jakarta", "country": "Indonesia", "flag": "🇮🇩", "region": "se_asia",
-      "tier": 2, "baseline_inr": 32000, "hours_direct": null,
+      "key": "CGK",
+      "iata": "CGK",
+      "airports": [
+        "CGK"
+      ],
+      "city": "Jakarta",
+      "country": "Indonesia",
+      "flag": "🇮🇩",
+      "region": "se_asia",
+      "tier": 2,
+      "baseline_inr": 32000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "voa",
@@ -325,10 +605,21 @@
       }
     },
     {
-      "key": "SGN", "iata": "SGN", "airports": ["SGN"],
-      "city": "Ho Chi Minh City", "country": "Vietnam", "flag": "🇻🇳", "region": "se_asia",
-      "tier": 2, "baseline_inr": 30000, "hours_direct": 5.0,
-      "direct_carriers": ["VN"],
+      "key": "SGN",
+      "iata": "SGN",
+      "airports": [
+        "SGN"
+      ],
+      "city": "Ho Chi Minh City",
+      "country": "Vietnam",
+      "flag": "🇻🇳",
+      "region": "se_asia",
+      "tier": 2,
+      "baseline_inr": 30000,
+      "hours_direct": 5.0,
+      "direct_carriers": [
+        "VN"
+      ],
       "visa": {
         "status": "evisa",
         "note": "e-Visa $25 — 90 days, multiple entry, ~3 days. One of the easiest.",
@@ -336,10 +627,21 @@
       }
     },
     {
-      "key": "HAN", "iata": "HAN", "airports": ["HAN"],
-      "city": "Hanoi", "country": "Vietnam", "flag": "🇻🇳", "region": "se_asia",
-      "tier": 2, "baseline_inr": 32000, "hours_direct": 4.5,
-      "direct_carriers": ["VN"],
+      "key": "HAN",
+      "iata": "HAN",
+      "airports": [
+        "HAN"
+      ],
+      "city": "Hanoi",
+      "country": "Vietnam",
+      "flag": "🇻🇳",
+      "region": "se_asia",
+      "tier": 2,
+      "baseline_inr": 32000,
+      "hours_direct": 4.5,
+      "direct_carriers": [
+        "VN"
+      ],
       "visa": {
         "status": "evisa",
         "note": "e-Visa $25 — 90 days, multiple entry, ~3 days.",
@@ -347,10 +649,22 @@
       }
     },
     {
-      "key": "HKG", "iata": "HKG", "airports": ["HKG"],
-      "city": "Hong Kong", "country": "Hong Kong SAR", "flag": "🇭🇰", "region": "east_asia",
-      "tier": 2, "baseline_inr": 27000, "hours_direct": 5.6,
-      "direct_carriers": ["AI", "CX"],
+      "key": "HKG",
+      "iata": "HKG",
+      "airports": [
+        "HKG"
+      ],
+      "city": "Hong Kong",
+      "country": "Hong Kong SAR",
+      "flag": "🇭🇰",
+      "region": "east_asia",
+      "tier": 2,
+      "baseline_inr": 27000,
+      "hours_direct": 5.6,
+      "direct_carriers": [
+        "AI",
+        "CX"
+      ],
       "visa": {
         "status": "eta",
         "note": "Free online Pre-Arrival Registration (PAR) — instant, valid 6 months, multiple visits.",
@@ -358,10 +672,22 @@
       }
     },
     {
-      "key": "SEL", "iata": "SEL", "airports": ["ICN", "GMP"],
-      "city": "Seoul", "country": "South Korea", "flag": "🇰🇷", "region": "east_asia",
-      "tier": 2, "baseline_inr": 48000, "hours_direct": 7.5,
-      "direct_carriers": ["KE"],
+      "key": "SEL",
+      "iata": "SEL",
+      "airports": [
+        "ICN",
+        "GMP"
+      ],
+      "city": "Seoul",
+      "country": "South Korea",
+      "flag": "🇰🇷",
+      "region": "east_asia",
+      "tier": 2,
+      "baseline_inr": 48000,
+      "hours_direct": 7.5,
+      "direct_carriers": [
+        "KE"
+      ],
       "visa": {
         "status": "visa_required",
         "note": "Visitor visa required (K-ETA is not a substitute for a visa).",
@@ -369,9 +695,18 @@
       }
     },
     {
-      "key": "HKT", "iata": "HKT", "airports": ["HKT"],
-      "city": "Phuket", "country": "Thailand", "flag": "🇹🇭", "region": "se_asia",
-      "tier": 2, "baseline_inr": 27000, "hours_direct": 4.7,
+      "key": "HKT",
+      "iata": "HKT",
+      "airports": [
+        "HKT"
+      ],
+      "city": "Phuket",
+      "country": "Thailand",
+      "flag": "🇹🇭",
+      "region": "se_asia",
+      "tier": 2,
+      "baseline_inr": 27000,
+      "hours_direct": 4.7,
       "direct_carriers": [],
       "visa": {
         "status": "visa_free",
@@ -380,9 +715,18 @@
       }
     },
     {
-      "key": "CNX", "iata": "CNX", "airports": ["CNX"],
-      "city": "Chiang Mai", "country": "Thailand", "flag": "🇹🇭", "region": "se_asia",
-      "tier": 2, "baseline_inr": 28000, "hours_direct": null,
+      "key": "CNX",
+      "iata": "CNX",
+      "airports": [
+        "CNX"
+      ],
+      "city": "Chiang Mai",
+      "country": "Thailand",
+      "flag": "🇹🇭",
+      "region": "se_asia",
+      "tier": 2,
+      "baseline_inr": 28000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "visa_free",
@@ -391,10 +735,22 @@
       }
     },
     {
-      "key": "FRA", "iata": "FRA", "airports": ["FRA"],
-      "city": "Frankfurt", "country": "Germany", "flag": "🇩🇪", "region": "europe",
-      "tier": 2, "baseline_inr": 50000, "hours_direct": 8.2,
-      "direct_carriers": ["AI", "LH"],
+      "key": "FRA",
+      "iata": "FRA",
+      "airports": [
+        "FRA"
+      ],
+      "city": "Frankfurt",
+      "country": "Germany",
+      "flag": "🇩🇪",
+      "region": "europe",
+      "tier": 2,
+      "baseline_inr": 50000,
+      "hours_direct": 8.2,
+      "direct_carriers": [
+        "AI",
+        "LH"
+      ],
       "visa": {
         "status": "visa_required",
         "note": "Schengen visa (€90, VFS appointment) — plan ~3-4 weeks.",
@@ -402,10 +758,21 @@
       }
     },
     {
-      "key": "AMS", "iata": "AMS", "airports": ["AMS"],
-      "city": "Amsterdam", "country": "Netherlands", "flag": "🇳🇱", "region": "europe",
-      "tier": 2, "baseline_inr": 50000, "hours_direct": 8.8,
-      "direct_carriers": ["KL"],
+      "key": "AMS",
+      "iata": "AMS",
+      "airports": [
+        "AMS"
+      ],
+      "city": "Amsterdam",
+      "country": "Netherlands",
+      "flag": "🇳🇱",
+      "region": "europe",
+      "tier": 2,
+      "baseline_inr": 50000,
+      "hours_direct": 8.8,
+      "direct_carriers": [
+        "KL"
+      ],
       "visa": {
         "status": "visa_required",
         "note": "Schengen visa (€90, VFS appointment) — plan ~3-4 weeks.",
@@ -413,10 +780,21 @@
       }
     },
     {
-      "key": "ZRH", "iata": "ZRH", "airports": ["ZRH"],
-      "city": "Zurich", "country": "Switzerland", "flag": "🇨🇭", "region": "europe",
-      "tier": 2, "baseline_inr": 52000, "hours_direct": 7.8,
-      "direct_carriers": ["LX"],
+      "key": "ZRH",
+      "iata": "ZRH",
+      "airports": [
+        "ZRH"
+      ],
+      "city": "Zurich",
+      "country": "Switzerland",
+      "flag": "🇨🇭",
+      "region": "europe",
+      "tier": 2,
+      "baseline_inr": 52000,
+      "hours_direct": 7.8,
+      "direct_carriers": [
+        "LX"
+      ],
       "visa": {
         "status": "visa_required",
         "note": "Schengen visa (€90, VFS appointment) — plan ~3-4 weeks.",
@@ -424,9 +802,18 @@
       }
     },
     {
-      "key": "ROM", "iata": "ROM", "airports": ["FCO"],
-      "city": "Rome", "country": "Italy", "flag": "🇮🇹", "region": "europe",
-      "tier": 2, "baseline_inr": 47000, "hours_direct": null,
+      "key": "ROM",
+      "iata": "ROM",
+      "airports": [
+        "FCO"
+      ],
+      "city": "Rome",
+      "country": "Italy",
+      "flag": "🇮🇹",
+      "region": "europe",
+      "tier": 2,
+      "baseline_inr": 47000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "visa_required",
@@ -435,9 +822,20 @@
       }
     },
     {
-      "key": "MIL", "iata": "MIL", "airports": ["MXP", "LIN", "BGY"],
-      "city": "Milan", "country": "Italy", "flag": "🇮🇹", "region": "europe",
-      "tier": 2, "baseline_inr": 46000, "hours_direct": null,
+      "key": "MIL",
+      "iata": "MIL",
+      "airports": [
+        "MXP",
+        "LIN",
+        "BGY"
+      ],
+      "city": "Milan",
+      "country": "Italy",
+      "flag": "🇮🇹",
+      "region": "europe",
+      "tier": 2,
+      "baseline_inr": 46000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "visa_required",
@@ -446,9 +844,18 @@
       }
     },
     {
-      "key": "VIE", "iata": "VIE", "airports": ["VIE"],
-      "city": "Vienna", "country": "Austria", "flag": "🇦🇹", "region": "europe",
-      "tier": 2, "baseline_inr": 48000, "hours_direct": null,
+      "key": "VIE",
+      "iata": "VIE",
+      "airports": [
+        "VIE"
+      ],
+      "city": "Vienna",
+      "country": "Austria",
+      "flag": "🇦🇹",
+      "region": "europe",
+      "tier": 2,
+      "baseline_inr": 48000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "visa_required",
@@ -457,9 +864,18 @@
       }
     },
     {
-      "key": "MAD", "iata": "MAD", "airports": ["MAD"],
-      "city": "Madrid", "country": "Spain", "flag": "🇪🇸", "region": "europe",
-      "tier": 2, "baseline_inr": 50000, "hours_direct": null,
+      "key": "MAD",
+      "iata": "MAD",
+      "airports": [
+        "MAD"
+      ],
+      "city": "Madrid",
+      "country": "Spain",
+      "flag": "🇪🇸",
+      "region": "europe",
+      "tier": 2,
+      "baseline_inr": 50000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "visa_required",
@@ -468,9 +884,18 @@
       }
     },
     {
-      "key": "ATH", "iata": "ATH", "airports": ["ATH"],
-      "city": "Athens", "country": "Greece", "flag": "🇬🇷", "region": "europe",
-      "tier": 2, "baseline_inr": 45000, "hours_direct": null,
+      "key": "ATH",
+      "iata": "ATH",
+      "airports": [
+        "ATH"
+      ],
+      "city": "Athens",
+      "country": "Greece",
+      "flag": "🇬🇷",
+      "region": "europe",
+      "tier": 2,
+      "baseline_inr": 45000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "visa_required",
@@ -479,9 +904,18 @@
       }
     },
     {
-      "key": "CAI", "iata": "CAI", "airports": ["CAI"],
-      "city": "Cairo", "country": "Egypt", "flag": "🇪🇬", "region": "africa",
-      "tier": 2, "baseline_inr": 32000, "hours_direct": null,
+      "key": "CAI",
+      "iata": "CAI",
+      "airports": [
+        "CAI"
+      ],
+      "city": "Cairo",
+      "country": "Egypt",
+      "flag": "🇪🇬",
+      "region": "africa",
+      "tier": 2,
+      "baseline_inr": 32000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "evisa",
@@ -490,10 +924,21 @@
       }
     },
     {
-      "key": "AMM", "iata": "AMM", "airports": ["AMM"],
-      "city": "Amman", "country": "Jordan", "flag": "🇯🇴", "region": "gulf",
-      "tier": 2, "baseline_inr": 45000, "hours_direct": 5.5,
-      "direct_carriers": ["RJ"],
+      "key": "AMM",
+      "iata": "AMM",
+      "airports": [
+        "AMM"
+      ],
+      "city": "Amman",
+      "country": "Jordan",
+      "flag": "🇯🇴",
+      "region": "gulf",
+      "tier": 2,
+      "baseline_inr": 45000,
+      "hours_direct": 5.5,
+      "direct_carriers": [
+        "RJ"
+      ],
       "visa": {
         "status": "voa",
         "note": "Visa on arrival (40 JOD); buy the Jordan Pass (from 70 JOD) to waive the fee + 40 sites.",
@@ -501,10 +946,21 @@
       }
     },
     {
-      "key": "NBO", "iata": "NBO", "airports": ["NBO"],
-      "city": "Nairobi", "country": "Kenya", "flag": "🇰🇪", "region": "africa",
-      "tier": 2, "baseline_inr": 38000, "hours_direct": 6.8,
-      "direct_carriers": ["KQ"],
+      "key": "NBO",
+      "iata": "NBO",
+      "airports": [
+        "NBO"
+      ],
+      "city": "Nairobi",
+      "country": "Kenya",
+      "flag": "🇰🇪",
+      "region": "africa",
+      "tier": 2,
+      "baseline_inr": 38000,
+      "hours_direct": 6.8,
+      "direct_carriers": [
+        "KQ"
+      ],
       "visa": {
         "status": "eta",
         "note": "Kenya eTA ~$30 — quick online approval before flying.",
@@ -512,10 +968,21 @@
       }
     },
     {
-      "key": "MRU", "iata": "MRU", "airports": ["MRU"],
-      "city": "Mauritius", "country": "Mauritius", "flag": "🇲🇺", "region": "africa",
-      "tier": 2, "baseline_inr": 42000, "hours_direct": 7.5,
-      "direct_carriers": ["MK"],
+      "key": "MRU",
+      "iata": "MRU",
+      "airports": [
+        "MRU"
+      ],
+      "city": "Mauritius",
+      "country": "Mauritius",
+      "flag": "🇲🇺",
+      "region": "africa",
+      "tier": 2,
+      "baseline_inr": 42000,
+      "hours_direct": 7.5,
+      "direct_carriers": [
+        "MK"
+      ],
       "visa": {
         "status": "visa_free",
         "note": "Visa-free 90 days (stamp on arrival); show hotel booking + return ticket.",
@@ -523,9 +990,18 @@
       }
     },
     {
-      "key": "SEZ", "iata": "SEZ", "airports": ["SEZ"],
-      "city": "Mahé (Seychelles)", "country": "Seychelles", "flag": "🇸🇨", "region": "africa",
-      "tier": 2, "baseline_inr": 45000, "hours_direct": null,
+      "key": "SEZ",
+      "iata": "SEZ",
+      "airports": [
+        "SEZ"
+      ],
+      "city": "Mahé (Seychelles)",
+      "country": "Seychelles",
+      "flag": "🇸🇨",
+      "region": "africa",
+      "tier": 2,
+      "baseline_inr": 45000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "visa_free",
@@ -534,10 +1010,21 @@
       }
     },
     {
-      "key": "RUH", "iata": "RUH", "airports": ["RUH"],
-      "city": "Riyadh", "country": "Saudi Arabia", "flag": "🇸🇦", "region": "gulf",
-      "tier": 2, "baseline_inr": 35000, "hours_direct": 4.8,
-      "direct_carriers": ["SV"],
+      "key": "RUH",
+      "iata": "RUH",
+      "airports": [
+        "RUH"
+      ],
+      "city": "Riyadh",
+      "country": "Saudi Arabia",
+      "flag": "🇸🇦",
+      "region": "gulf",
+      "tier": 2,
+      "baseline_inr": 35000,
+      "hours_direct": 4.8,
+      "direct_carriers": [
+        "SV"
+      ],
       "visa": {
         "status": "evisa",
         "note": "Tourist e-Visa (incl. insurance) — now open to Indians, ~SAR 445.",
@@ -545,10 +1032,21 @@
       }
     },
     {
-      "key": "ADD", "iata": "ADD", "airports": ["ADD"],
-      "city": "Addis Ababa", "country": "Ethiopia", "flag": "🇪🇹", "region": "africa",
-      "tier": 3, "baseline_inr": 42000, "hours_direct": 6.5,
-      "direct_carriers": ["ET"],
+      "key": "ADD",
+      "iata": "ADD",
+      "airports": [
+        "ADD"
+      ],
+      "city": "Addis Ababa",
+      "country": "Ethiopia",
+      "flag": "🇪🇹",
+      "region": "africa",
+      "tier": 3,
+      "baseline_inr": 42000,
+      "hours_direct": 6.5,
+      "direct_carriers": [
+        "ET"
+      ],
       "visa": {
         "status": "voa",
         "note": "Visa on arrival (30 days, tourism) at Addis Bole airport — fee applies.",
@@ -556,9 +1054,18 @@
       }
     },
     {
-      "key": "KGL", "iata": "KGL", "airports": ["KGL"],
-      "city": "Kigali", "country": "Rwanda", "flag": "🇷🇼", "region": "africa",
-      "tier": 3, "baseline_inr": 48000, "hours_direct": null,
+      "key": "KGL",
+      "iata": "KGL",
+      "airports": [
+        "KGL"
+      ],
+      "city": "Kigali",
+      "country": "Rwanda",
+      "flag": "🇷🇼",
+      "region": "africa",
+      "tier": 3,
+      "baseline_inr": 48000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "visa_free",
@@ -567,9 +1074,18 @@
       }
     },
     {
-      "key": "DAR", "iata": "DAR", "airports": ["DAR"],
-      "city": "Dar es Salaam", "country": "Tanzania", "flag": "🇹🇿", "region": "africa",
-      "tier": 3, "baseline_inr": 45000, "hours_direct": null,
+      "key": "DAR",
+      "iata": "DAR",
+      "airports": [
+        "DAR"
+      ],
+      "city": "Dar es Salaam",
+      "country": "Tanzania",
+      "flag": "🇹🇿",
+      "region": "africa",
+      "tier": 3,
+      "baseline_inr": 45000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "voa",
@@ -578,9 +1094,18 @@
       }
     },
     {
-      "key": "JNB", "iata": "JNB", "airports": ["JNB"],
-      "city": "Johannesburg", "country": "South Africa", "flag": "🇿🇦", "region": "africa",
-      "tier": 3, "baseline_inr": 50000, "hours_direct": null,
+      "key": "JNB",
+      "iata": "JNB",
+      "airports": [
+        "JNB"
+      ],
+      "city": "Johannesburg",
+      "country": "South Africa",
+      "flag": "🇿🇦",
+      "region": "africa",
+      "tier": 3,
+      "baseline_inr": 50000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "visa_required",
@@ -589,10 +1114,21 @@
       }
     },
     {
-      "key": "SVO", "iata": "SVO", "airports": ["SVO"],
-      "city": "Moscow", "country": "Russia", "flag": "🇷🇺", "region": "europe",
-      "tier": 3, "baseline_inr": 45000, "hours_direct": 6.3,
-      "direct_carriers": ["SU"],
+      "key": "SVO",
+      "iata": "SVO",
+      "airports": [
+        "SVO"
+      ],
+      "city": "Moscow",
+      "country": "Russia",
+      "flag": "🇷🇺",
+      "region": "europe",
+      "tier": 3,
+      "baseline_inr": 45000,
+      "hours_direct": 6.3,
+      "direct_carriers": [
+        "SU"
+      ],
       "visa": {
         "status": "evisa",
         "note": "Unified e-Visa ~$50, ~4 days.",
@@ -600,10 +1136,22 @@
       }
     },
     {
-      "key": "PEK", "iata": "BJS", "airports": ["PEK", "PKX"],
-      "city": "Beijing", "country": "China", "flag": "🇨🇳", "region": "east_asia",
-      "tier": 3, "baseline_inr": 40000, "hours_direct": 6.3,
-      "direct_carriers": ["CA"],
+      "key": "PEK",
+      "iata": "BJS",
+      "airports": [
+        "PEK",
+        "PKX"
+      ],
+      "city": "Beijing",
+      "country": "China",
+      "flag": "🇨🇳",
+      "region": "east_asia",
+      "tier": 3,
+      "baseline_inr": 40000,
+      "hours_direct": 6.3,
+      "direct_carriers": [
+        "CA"
+      ],
       "visa": {
         "status": "visa_required",
         "note": "Visitor visa required ( embassy / CVASC).",
@@ -611,10 +1159,22 @@
       }
     },
     {
-      "key": "PVG", "iata": "SHA", "airports": ["PVG", "SHA"],
-      "city": "Shanghai", "country": "China", "flag": "🇨🇳", "region": "east_asia",
-      "tier": 3, "baseline_inr": 40000, "hours_direct": 6.0,
-      "direct_carriers": ["MU"],
+      "key": "PVG",
+      "iata": "SHA",
+      "airports": [
+        "PVG",
+        "SHA"
+      ],
+      "city": "Shanghai",
+      "country": "China",
+      "flag": "🇨🇳",
+      "region": "east_asia",
+      "tier": 3,
+      "baseline_inr": 40000,
+      "hours_direct": 6.0,
+      "direct_carriers": [
+        "MU"
+      ],
       "visa": {
         "status": "visa_required",
         "note": "Visitor visa required (embassy / CVASC).",
@@ -622,10 +1182,21 @@
       }
     },
     {
-      "key": "CAN", "iata": "CAN", "airports": ["CAN"],
-      "city": "Guangzhou", "country": "China", "flag": "🇨🇳", "region": "east_asia",
-      "tier": 3, "baseline_inr": 42000, "hours_direct": 5.6,
-      "direct_carriers": ["CZ"],
+      "key": "CAN",
+      "iata": "CAN",
+      "airports": [
+        "CAN"
+      ],
+      "city": "Guangzhou",
+      "country": "China",
+      "flag": "🇨🇳",
+      "region": "east_asia",
+      "tier": 3,
+      "baseline_inr": 42000,
+      "hours_direct": 5.6,
+      "direct_carriers": [
+        "CZ"
+      ],
       "visa": {
         "status": "visa_required",
         "note": "Visitor visa required (embassy / CVASC).",
@@ -633,10 +1204,23 @@
       }
     },
     {
-      "key": "NYC", "iata": "NYC", "airports": ["JFK", "EWR", "LGA"],
-      "city": "New York", "country": "United States", "flag": "🇺🇸", "region": "americas",
-      "tier": 3, "baseline_inr": 72000, "hours_direct": 15.0,
-      "direct_carriers": ["AI"],
+      "key": "NYC",
+      "iata": "NYC",
+      "airports": [
+        "JFK",
+        "EWR",
+        "LGA"
+      ],
+      "city": "New York",
+      "country": "United States",
+      "flag": "🇺🇸",
+      "region": "americas",
+      "tier": 3,
+      "baseline_inr": 72000,
+      "hours_direct": 15.0,
+      "direct_carriers": [
+        "AI"
+      ],
       "visa": {
         "status": "visa_required",
         "note": "B1/B2 visa needed (interview waiver may apply for renewals).",
@@ -644,10 +1228,21 @@
       }
     },
     {
-      "key": "ORD", "iata": "ORD", "airports": ["ORD"],
-      "city": "Chicago", "country": "United States", "flag": "🇺🇸", "region": "americas",
-      "tier": 3, "baseline_inr": 72000, "hours_direct": 15.0,
-      "direct_carriers": ["AI"],
+      "key": "ORD",
+      "iata": "ORD",
+      "airports": [
+        "ORD"
+      ],
+      "city": "Chicago",
+      "country": "United States",
+      "flag": "🇺🇸",
+      "region": "americas",
+      "tier": 3,
+      "baseline_inr": 72000,
+      "hours_direct": 15.0,
+      "direct_carriers": [
+        "AI"
+      ],
       "visa": {
         "status": "visa_required",
         "note": "B1/B2 visa needed (interview waiver may apply for renewals).",
@@ -655,10 +1250,21 @@
       }
     },
     {
-      "key": "SFO", "iata": "SFO", "airports": ["SFO"],
-      "city": "San Francisco", "country": "United States", "flag": "🇺🇸", "region": "americas",
-      "tier": 3, "baseline_inr": 75000, "hours_direct": 15.7,
-      "direct_carriers": ["AI"],
+      "key": "SFO",
+      "iata": "SFO",
+      "airports": [
+        "SFO"
+      ],
+      "city": "San Francisco",
+      "country": "United States",
+      "flag": "🇺🇸",
+      "region": "americas",
+      "tier": 3,
+      "baseline_inr": 75000,
+      "hours_direct": 15.7,
+      "direct_carriers": [
+        "AI"
+      ],
       "visa": {
         "status": "visa_required",
         "note": "B1/B2 visa needed (interview waiver may apply for renewals).",
@@ -666,10 +1272,21 @@
       }
     },
     {
-      "key": "YYZ", "iata": "YYZ", "airports": ["YYZ"],
-      "city": "Toronto", "country": "Canada", "flag": "🇨🇦", "region": "americas",
-      "tier": 3, "baseline_inr": 85000, "hours_direct": 14.5,
-      "direct_carriers": ["AC"],
+      "key": "YYZ",
+      "iata": "YYZ",
+      "airports": [
+        "YYZ"
+      ],
+      "city": "Toronto",
+      "country": "Canada",
+      "flag": "🇨🇦",
+      "region": "americas",
+      "tier": 3,
+      "baseline_inr": 85000,
+      "hours_direct": 14.5,
+      "direct_carriers": [
+        "AC"
+      ],
       "visa": {
         "status": "visa_required",
         "note": "Visitor visa required — apply well ahead.",
@@ -677,9 +1294,18 @@
       }
     },
     {
-      "key": "SYD", "iata": "SYD", "airports": ["SYD"],
-      "city": "Sydney", "country": "Australia", "flag": "🇦🇺", "region": "oceania",
-      "tier": 3, "baseline_inr": 72000, "hours_direct": null,
+      "key": "SYD",
+      "iata": "SYD",
+      "airports": [
+        "SYD"
+      ],
+      "city": "Sydney",
+      "country": "Australia",
+      "flag": "🇦🇺",
+      "region": "oceania",
+      "tier": 3,
+      "baseline_inr": 72000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "visa_required",
@@ -688,9 +1314,18 @@
       }
     },
     {
-      "key": "MEL", "iata": "MEL", "airports": ["MEL"],
-      "city": "Melbourne", "country": "Australia", "flag": "🇦🇺", "region": "oceania",
-      "tier": 3, "baseline_inr": 74000, "hours_direct": null,
+      "key": "MEL",
+      "iata": "MEL",
+      "airports": [
+        "MEL"
+      ],
+      "city": "Melbourne",
+      "country": "Australia",
+      "flag": "🇦🇺",
+      "region": "oceania",
+      "tier": 3,
+      "baseline_inr": 74000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "visa_required",
@@ -699,9 +1334,18 @@
       }
     },
     {
-      "key": "MNL", "iata": "MNL", "airports": ["MNL"],
-      "city": "Manila", "country": "Philippines", "flag": "🇵🇭", "region": "se_asia",
-      "tier": 3, "baseline_inr": 32000, "hours_direct": null,
+      "key": "MNL",
+      "iata": "MNL",
+      "airports": [
+        "MNL"
+      ],
+      "city": "Manila",
+      "country": "Philippines",
+      "flag": "🇵🇭",
+      "region": "se_asia",
+      "tier": 3,
+      "baseline_inr": 32000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "visa_free",
@@ -710,9 +1354,18 @@
       }
     },
     {
-      "key": "TPE", "iata": "TPE", "airports": ["TPE"],
-      "city": "Taipei", "country": "Taiwan", "flag": "🇹🇼", "region": "east_asia",
-      "tier": 3, "baseline_inr": 35000, "hours_direct": null,
+      "key": "TPE",
+      "iata": "TPE",
+      "airports": [
+        "TPE"
+      ],
+      "city": "Taipei",
+      "country": "Taiwan",
+      "flag": "🇹🇼",
+      "region": "east_asia",
+      "tier": 3,
+      "baseline_inr": 35000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "evisa",
@@ -721,10 +1374,21 @@
       }
     },
     {
-      "key": "BAH", "iata": "BAH", "airports": ["BAH"],
-      "city": "Manama", "country": "Bahrain", "flag": "🇧🇭", "region": "gulf",
-      "tier": 3, "baseline_inr": 28000, "hours_direct": 3.9,
-      "direct_carriers": ["GF"],
+      "key": "BAH",
+      "iata": "BAH",
+      "airports": [
+        "BAH"
+      ],
+      "city": "Manama",
+      "country": "Bahrain",
+      "flag": "🇧🇭",
+      "region": "gulf",
+      "tier": 3,
+      "baseline_inr": 28000,
+      "hours_direct": 3.9,
+      "direct_carriers": [
+        "GF"
+      ],
       "visa": {
         "status": "evisa",
         "note": "e-Visa easy; visa on arrival also available for Indians — verify.",
@@ -732,9 +1396,18 @@
       }
     },
     {
-      "key": "WAW", "iata": "WAW", "airports": ["WAW"],
-      "city": "Warsaw", "country": "Poland", "flag": "🇵🇱", "region": "europe",
-      "tier": 3, "baseline_inr": 44000, "hours_direct": null,
+      "key": "WAW",
+      "iata": "WAW",
+      "airports": [
+        "WAW"
+      ],
+      "city": "Warsaw",
+      "country": "Poland",
+      "flag": "🇵🇱",
+      "region": "europe",
+      "tier": 3,
+      "baseline_inr": 44000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "visa_required",
@@ -743,14 +1416,442 @@
       }
     },
     {
-      "key": "FRU", "iata": "FRU", "airports": ["FRU"],
-      "city": "Bishkek", "country": "Kyrgyzstan", "flag": "🇰🇬", "region": "central_asia",
-      "tier": 3, "baseline_inr": 38000, "hours_direct": null,
+      "key": "FRU",
+      "iata": "FRU",
+      "airports": [
+        "FRU"
+      ],
+      "city": "Bishkek",
+      "country": "Kyrgyzstan",
+      "flag": "🇰🇬",
+      "region": "central_asia",
+      "tier": 3,
+      "baseline_inr": 38000,
+      "hours_direct": null,
       "direct_carriers": [],
       "visa": {
         "status": "evisa",
         "note": "e-Visa; visa-free 7 days if you hold a valid US/UK/Schengen visa (arriving by air at Bishkek).",
         "check": "https://www.google.com/search?q=Kyrgyzstan+visa+Indian+passport"
+      }
+    },
+    {
+      "key": "GOI",
+      "iata": "GOI",
+      "airports": [
+        "GOI",
+        "GOX"
+      ],
+      "city": "Goa",
+      "country": "India",
+      "flag": "🇮🇳",
+      "region": "domestic",
+      "tier": 2,
+      "baseline_inr": 14500,
+      "hours_direct": 2.7,
+      "direct_carriers": [
+        "AI"
+      ],
+      "visa": {
+        "status": "domestic",
+        "note": "Domestic — no visa, just carry valid photo ID",
+        "check": ""
+      }
+    },
+    {
+      "key": "BOM",
+      "iata": "BOM",
+      "airports": [
+        "BOM"
+      ],
+      "city": "Mumbai",
+      "country": "India",
+      "flag": "🇮🇳",
+      "region": "domestic",
+      "tier": 2,
+      "baseline_inr": 12000,
+      "hours_direct": 2.2,
+      "direct_carriers": [
+        "AI"
+      ],
+      "visa": {
+        "status": "domestic",
+        "note": "Domestic — no visa, just carry valid photo ID",
+        "check": ""
+      }
+    },
+    {
+      "key": "BLR",
+      "iata": "BLR",
+      "airports": [
+        "BLR"
+      ],
+      "city": "Bengaluru",
+      "country": "India",
+      "flag": "🇮🇳",
+      "region": "domestic",
+      "tier": 2,
+      "baseline_inr": 18500,
+      "hours_direct": 2.9,
+      "direct_carriers": [
+        "AI"
+      ],
+      "visa": {
+        "status": "domestic",
+        "note": "Domestic — no visa, just carry valid photo ID",
+        "check": ""
+      }
+    },
+    {
+      "key": "MAA",
+      "iata": "MAA",
+      "airports": [
+        "MAA"
+      ],
+      "city": "Chennai",
+      "country": "India",
+      "flag": "🇮🇳",
+      "region": "domestic",
+      "tier": 2,
+      "baseline_inr": 20500,
+      "hours_direct": 3.0,
+      "direct_carriers": [
+        "AI"
+      ],
+      "visa": {
+        "status": "domestic",
+        "note": "Domestic — no visa, just carry valid photo ID",
+        "check": ""
+      }
+    },
+    {
+      "key": "CCU",
+      "iata": "CCU",
+      "airports": [
+        "CCU"
+      ],
+      "city": "Kolkata",
+      "country": "India",
+      "flag": "🇮🇳",
+      "region": "domestic",
+      "tier": 2,
+      "baseline_inr": 17000,
+      "hours_direct": 2.2,
+      "direct_carriers": [
+        "AI"
+      ],
+      "visa": {
+        "status": "domestic",
+        "note": "Domestic — no visa, just carry valid photo ID",
+        "check": ""
+      }
+    },
+    {
+      "key": "HYD",
+      "iata": "HYD",
+      "airports": [
+        "HYD"
+      ],
+      "city": "Hyderabad",
+      "country": "India",
+      "flag": "🇮🇳",
+      "region": "domestic",
+      "tier": 2,
+      "baseline_inr": 16500,
+      "hours_direct": 2.2,
+      "direct_carriers": [
+        "AI"
+      ],
+      "visa": {
+        "status": "domestic",
+        "note": "Domestic — no visa, just carry valid photo ID",
+        "check": ""
+      }
+    },
+    {
+      "key": "COK",
+      "iata": "COK",
+      "airports": [
+        "COK"
+      ],
+      "city": "Kochi",
+      "country": "India",
+      "flag": "🇮🇳",
+      "region": "domestic",
+      "tier": 2,
+      "baseline_inr": 20000,
+      "hours_direct": 3.2,
+      "direct_carriers": [
+        "AI"
+      ],
+      "visa": {
+        "status": "domestic",
+        "note": "Domestic — no visa, just carry valid photo ID",
+        "check": ""
+      }
+    },
+    {
+      "key": "PNQ",
+      "iata": "PNQ",
+      "airports": [
+        "PNQ"
+      ],
+      "city": "Pune",
+      "country": "India",
+      "flag": "🇮🇳",
+      "region": "domestic",
+      "tier": 2,
+      "baseline_inr": 13500,
+      "hours_direct": 2.2,
+      "direct_carriers": [
+        "AI"
+      ],
+      "visa": {
+        "status": "domestic",
+        "note": "Domestic — no visa, just carry valid photo ID",
+        "check": ""
+      }
+    },
+    {
+      "key": "AMD",
+      "iata": "AMD",
+      "airports": [
+        "AMD"
+      ],
+      "city": "Ahmedabad",
+      "country": "India",
+      "flag": "🇮🇳",
+      "region": "domestic",
+      "tier": 2,
+      "baseline_inr": 12000,
+      "hours_direct": 1.5,
+      "direct_carriers": [
+        "AI"
+      ],
+      "visa": {
+        "status": "domestic",
+        "note": "Domestic — no visa, just carry valid photo ID",
+        "check": ""
+      }
+    },
+    {
+      "key": "JAI",
+      "iata": "JAI",
+      "airports": [
+        "JAI"
+      ],
+      "city": "Jaipur",
+      "country": "India",
+      "flag": "🇮🇳",
+      "region": "domestic",
+      "tier": 2,
+      "baseline_inr": 7500,
+      "hours_direct": 1.1,
+      "direct_carriers": [
+        "AI"
+      ],
+      "visa": {
+        "status": "domestic",
+        "note": "Domestic — no visa, just carry valid photo ID",
+        "check": ""
+      }
+    },
+    {
+      "key": "UDR",
+      "iata": "UDR",
+      "airports": [
+        "UDR"
+      ],
+      "city": "Udaipur",
+      "country": "India",
+      "flag": "🇮🇳",
+      "region": "domestic",
+      "tier": 2,
+      "baseline_inr": 11000,
+      "hours_direct": 1.4,
+      "direct_carriers": [
+        "AI"
+      ],
+      "visa": {
+        "status": "domestic",
+        "note": "Domestic — no visa, just carry valid photo ID",
+        "check": ""
+      }
+    },
+    {
+      "key": "VNS",
+      "iata": "VNS",
+      "airports": [
+        "VNS"
+      ],
+      "city": "Varanasi",
+      "country": "India",
+      "flag": "🇮🇳",
+      "region": "domestic",
+      "tier": 2,
+      "baseline_inr": 13000,
+      "hours_direct": 1.6,
+      "direct_carriers": [
+        "AI"
+      ],
+      "visa": {
+        "status": "domestic",
+        "note": "Domestic — no visa, just carry valid photo ID",
+        "check": ""
+      }
+    },
+    {
+      "key": "DED",
+      "iata": "DED",
+      "airports": [
+        "DED"
+      ],
+      "city": "Dehradun",
+      "country": "India",
+      "flag": "🇮🇳",
+      "region": "domestic",
+      "tier": 2,
+      "baseline_inr": 7000,
+      "hours_direct": 1.0,
+      "direct_carriers": [
+        "AI"
+      ],
+      "visa": {
+        "status": "domestic",
+        "note": "Domestic — no visa, just carry valid photo ID",
+        "check": ""
+      }
+    },
+    {
+      "key": "ATQ",
+      "iata": "ATQ",
+      "airports": [
+        "ATQ"
+      ],
+      "city": "Amritsar",
+      "country": "India",
+      "flag": "🇮🇳",
+      "region": "domestic",
+      "tier": 2,
+      "baseline_inr": 9000,
+      "hours_direct": 1.2,
+      "direct_carriers": [
+        "AI"
+      ],
+      "visa": {
+        "status": "domestic",
+        "note": "Domestic — no visa, just carry valid photo ID",
+        "check": ""
+      }
+    },
+    {
+      "key": "SXR",
+      "iata": "SXR",
+      "airports": [
+        "SXR"
+      ],
+      "city": "Srinagar",
+      "country": "India",
+      "flag": "🇮🇳",
+      "region": "domestic",
+      "tier": 2,
+      "baseline_inr": 12500,
+      "hours_direct": 1.5,
+      "direct_carriers": [
+        "AI"
+      ],
+      "visa": {
+        "status": "domestic",
+        "note": "Domestic — no visa, just carry valid photo ID",
+        "check": ""
+      }
+    },
+    {
+      "key": "IXL",
+      "iata": "IXL",
+      "airports": [
+        "IXL"
+      ],
+      "city": "Leh",
+      "country": "India",
+      "flag": "🇮🇳",
+      "region": "domestic",
+      "tier": 2,
+      "baseline_inr": 13500,
+      "hours_direct": 1.5,
+      "direct_carriers": [
+        "AI"
+      ],
+      "visa": {
+        "status": "domestic",
+        "note": "Domestic — no visa, just carry valid photo ID",
+        "check": ""
+      }
+    },
+    {
+      "key": "GAU",
+      "iata": "GAU",
+      "airports": [
+        "GAU"
+      ],
+      "city": "Guwahati",
+      "country": "India",
+      "flag": "🇮🇳",
+      "region": "domestic",
+      "tier": 2,
+      "baseline_inr": 16500,
+      "hours_direct": 2.5,
+      "direct_carriers": [
+        "AI"
+      ],
+      "visa": {
+        "status": "domestic",
+        "note": "Domestic — no visa, just carry valid photo ID",
+        "check": ""
+      }
+    },
+    {
+      "key": "IXB",
+      "iata": "IXB",
+      "airports": [
+        "IXB"
+      ],
+      "city": "Bagdogra",
+      "country": "India",
+      "flag": "🇮🇳",
+      "region": "domestic",
+      "tier": 2,
+      "baseline_inr": 14000,
+      "hours_direct": 2.2,
+      "direct_carriers": [
+        "AI"
+      ],
+      "visa": {
+        "status": "domestic",
+        "note": "Domestic — no visa, just carry valid photo ID",
+        "check": ""
+      }
+    },
+    {
+      "key": "IXZ",
+      "iata": "IXZ",
+      "airports": [
+        "IXZ"
+      ],
+      "city": "Port Blair",
+      "country": "India",
+      "flag": "🇮🇳",
+      "region": "domestic",
+      "tier": 2,
+      "baseline_inr": 27000,
+      "hours_direct": 3.5,
+      "direct_carriers": [
+        "AI"
+      ],
+      "visa": {
+        "status": "domestic",
+        "note": "Domestic — no visa, just carry valid photo ID. Permits for some islands are arranged on arrival.",
+        "check": ""
       }
     }
   ]

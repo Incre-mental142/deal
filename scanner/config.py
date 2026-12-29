@@ -7,9 +7,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config" / "deal_config.json"
 DOCS_DIR = ROOT / "docs"
 
-VALID_VISA_STATUS = {"visa_free", "voa", "eta", "evisa", "visa_required"}
+VALID_VISA_STATUS = {"visa_free", "voa", "eta", "evisa", "visa_required", "domestic"}
 VALID_REGIONS = {
-    "south_asia", "se_asia", "gulf", "central_asia",
+    "domestic", "south_asia", "se_asia", "gulf", "central_asia",
     "east_asia", "africa", "europe", "americas", "oceania",
 }
 

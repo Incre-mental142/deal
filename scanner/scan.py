@@ -33,6 +33,7 @@ VISA_LABELS = {
     "eta": "eTA needed (easy)",
     "evisa": "e-Visa (easy)",
     "visa_required": "Visa required",
+    "domestic": "Domestic",
 }
 
 
@@ -300,14 +301,14 @@ def run_scan(provider_name: str = "auto",
     max_dep = (today + timedelta(days=hi_days + 20)).isoformat()
 
     def acceptable(o):
-        """Date-window sanity for bulk offers (any 3–16 night trip in horizon)."""
+        """Date-window sanity for bulk offers (2–16 night trips in horizon)."""
         if not (min_dep <= o.out_date <= max_dep):
             return False
         try:
             n = nights_between(o.out_date, o.ret_date)
         except ValueError:
             return False
-        return 3 <= n <= 16
+        return 2 <= n <= 16
 
     if hasattr(provider, "bulk_search"):
         # Bulk-sweep providers (Travelpayouts): one call per origin covers

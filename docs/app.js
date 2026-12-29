@@ -19,6 +19,12 @@ const COORDS = {
   SFO: [-122.38, 37.62], YYZ: [-79.63, 43.68], SYD: [151.18, -33.95], MEL: [144.84, -37.67],
   MNL: [121.02, 14.51], TPE: [121.23, 25.08], BAH: [50.63, 26.27], WAW: [20.97, 52.17],
   FRU: [74.48, 43.06],
+  // domestic India
+  GOI: [73.81, 15.38], GOX: [73.86, 15.74], BOM: [72.87, 19.09], BLR: [77.71, 13.20],
+  MAA: [80.17, 12.99], CCU: [88.45, 22.65], HYD: [78.43, 17.24], COK: [76.40, 10.15],
+  PNQ: [73.92, 18.58], AMD: [72.63, 23.07], JAI: [75.81, 26.82], UDR: [73.90, 24.62],
+  VNS: [82.86, 25.45], DED: [78.18, 30.19], ATQ: [74.80, 31.71], SXR: [74.77, 33.99],
+  IXL: [77.55, 34.14], GAU: [91.59, 26.11], IXB: [88.32, 26.68], IXZ: [92.79, 11.64],
 };
 
 /* ---------------- discount bands ---------------- */
@@ -29,17 +35,18 @@ const BANDS = {
 };
 const VISA_EASY = new Set(["visa_free", "voa", "eta"]);
 const REGION_LABELS = {
-  south_asia: "South Asia", se_asia: "Southeast Asia", gulf: "Gulf & Middle East",
-  central_asia: "Central Asia & Caucasus", east_asia: "East Asia", africa: "Africa",
-  europe: "Europe", americas: "Americas", oceania: "Oceania",
+  domestic: "India · domestic", south_asia: "South Asia", se_asia: "Southeast Asia",
+  gulf: "Gulf & Middle East", central_asia: "Central Asia & Caucasus",
+  east_asia: "East Asia", africa: "Africa", europe: "Europe",
+  americas: "Americas", oceania: "Oceania",
 };
 
 /* ---------------- state ---------------- */
 let DATA = null;
 let MAP_READY = false;
 const state = {
-  q: "", epic: false, london: false, visa: false, direct: false, nearby: false,
-  month: "", sort: "score",
+  q: "", epic: false, visa: false, direct: false, nearby: false,
+  month: "", sort: "score", scope: "all",
 };
 let settings = loadSettings();
 const idAssigned = new Set();
@@ -106,8 +113,9 @@ function applyTheme() {
 
 /* ---------------- filtering ---------------- */
 function dealMatches(d) {
+  if (state.scope === "domestic" && d.region !== "domestic") return false;
+  if (state.scope === "international" && d.region === "domestic") return false;
   if (state.epic && d.tier !== "EPIC") return false;
-  if (state.london && !d.is_london) return false;
   if (state.visa && !VISA_EASY.has(d.visa.status)) return false;
   if (state.direct && !d.direct) return false;
   if (state.nearby && d.origin.code === "DEL") return false;
@@ -129,6 +137,8 @@ function filteredDeals() {
   return list.sort(cmp);
 }
 function rowMatches(r) {
+  if (state.scope === "domestic" && r.region !== "domestic") return false;
+  if (state.scope === "international" && r.region === "domestic") return false;
   if (state.q) {
     const hay = (r.city + " " + r.country).toLowerCase();
     if (!hay.includes(state.q)) return false;
@@ -206,6 +216,8 @@ function renderMap() {
 
   for (const r of DATA.best_prices || []) {
     if (byDest.has(r.dest_key) || !COORDS[r.dest_key]) continue;
+    if (state.scope === "domestic" && r.region !== "domestic") continue;
+    if (state.scope === "international" && r.region === "domestic") continue;
     const [lon, lat] = COORDS[r.dest_key];
     svg += `<circle class="dot-muted" data-row="${esc(r.dest_key)}" cx="${PX(lon)}" cy="${PY(lat)}" r="2.6"/>`;
   }
@@ -460,24 +472,10 @@ function renderSections() {
   idAssigned.clear();
   _dealCountCache = null;
   const deals = filteredDeals();
+  // visa-easy is an international-only view
+  byId("sec-visa").hidden = state.scope === "domestic";
 
   setSection("sec-top", deals.slice(0, 10));
-
-  const london = deals.filter((d) => d.is_london);
-  const londonRow = (DATA.best_prices || []).find((r) => r.is_london);
-  const londonFallback = londonRow ? `
-    <div class="card t-GOOD" style="max-width:520px">
-      <div class="card-top"><div class="dest"><span class="flag">🇬🇧</span>
-        <div><div class="city">London</div><div class="country">United Kingdom · Europe</div></div></div>
-        <span class="badge GOOD">no deal today</span></div>
-      <div class="prices"><div class="p-main">₹${fmtN(londonRow.best_inr)}<span class="pp">/person</span></div>
-        <div class="p-usual">usual ₹${fmtN(londonRow.usual_inr)}</div></div>
-      <div class="meta">${mchip(`${londonRow.gap_pct}% vs usual`)}${mchip(londonRow.best_dates)}${mchip(londonRow.direct_available ? "direct available" : "1-stop cheapest")}</div>
-      <div class="visa-line vs-visa_required"><span>🛂 Visa required</span><a href="https://www.gov.uk/standard-visitor" target="_blank" rel="noopener">check ↗</a></div>
-      <div class="actions"><a class="btn small primary" href="${esc(googleFlights(londonRow.best_origin, londonRow.iata, londonRow.best_out_date, londonRow.best_ret_date))}" target="_blank" rel="noopener">Watch on Google Flights ↗</a></div>
-      <div class="trend">📉 Lowest seen in 30 days: ₹${fmtN(londonRow.lowest_seen_inr)}</div>
-    </div>` : "London scanned daily — deals will appear here.";
-  setSection("sec-london", london, londonFallback);
 
   setSection("sec-visa", deals.filter((d) => VISA_EASY.has(d.visa.status)));
 
@@ -493,19 +491,29 @@ function kpi(label, value, sub) {
   return `<div class="kpi"><div class="k-label">${label}</div><div class="k-value">${value}</div><div class="k-sub">${sub}</div></div>`;
 }
 function renderKpis() {
-  const deals = DATA.deals || [];
+  const deals = filteredDeals();
+  const rows = (DATA.best_prices || []).filter(rowMatches);
+  const isDomestic = state.scope === "domestic";
   const counts = { EPIC: 0, GREAT: 0, GOOD: 0 };
   for (const d of deals) counts[d.tier]++;
   const top = deals[0];
-  const londonRow = (DATA.best_prices || []).find((r) => r.is_london);
   const visaEasy = deals.filter((d) => VISA_EASY.has(d.visa.status)).length;
   const parts = [
-    kpi("🔥 Deals today", `${deals.length}`, `${counts.EPIC} epic · ${counts.GREAT} great · ${counts.GOOD} good`),
-    kpi("🗺️ Sectors scanned", `${(DATA.best_prices || []).length}`, `${DATA.scan?.searches || 0} searches · ${DATA.scan?.offers || 0} fares`),
+    kpi(isDomestic ? "🇮🇳 Domestic deals" : "🔥 Deals today",
+        `${deals.length}`,
+        `${counts.EPIC} epic · ${counts.GREAT} great · ${counts.GOOD} good`),
+    kpi("🗺️ Sectors scanned", `${rows.length}`,
+        `${DATA.scan?.searches || 0} searches · ${DATA.scan?.offers || 0} fares`),
   ];
-  if (top) parts.push(kpi("🏆 Biggest discount", `${top.savings_pct}% off`, `${top.flag} ${esc(top.city)} — ₹${fmtN(top.effective_inr)} pp`));
-  if (londonRow) parts.push(kpi("🇬🇧 London best today", `₹${fmtN(londonRow.best_inr)}`, `${londonRow.gap_pct}% vs usual · 30d low ₹${fmtN(londonRow.lowest_seen_inr)}`));
-  parts.push(kpi("🛂 Visa-easy deals", `${visaEasy}`, "visa-free · on-arrival · eTA"));
+  if (top) parts.push(kpi("🏆 Biggest discount", `${top.savings_pct}% off`,
+      `${top.flag} ${esc(top.city)} — ₹${fmtN(top.effective_inr)} pp`));
+  if (isDomestic) {
+    const cheapest = [...deals].sort((a, b) => a.effective_inr - b.effective_inr)[0];
+    if (cheapest) parts.push(kpi("💰 Cheapest domestic", `₹${fmtN(cheapest.effective_inr)}`,
+        `${cheapest.flag} ${esc(cheapest.city)} · ${cheapest.nights} nights`));
+  } else {
+    parts.push(kpi("🛂 Visa-easy deals", `${visaEasy}`, "visa-free · on-arrival · eTA"));
+  }
   byId("kpis").innerHTML = parts.join("");
 }
 
@@ -588,7 +596,7 @@ function aboutModal() {
     <h4>Your preferences, baked in</h4>
     <ul>
       <li>⚡ <b>Direct flights first</b> — one-stops only when clearly cheaper.</li>
-      <li>🇬🇧 <b>London watch</b> — scanned every day, own section.</li>
+      <li>🇬🇧 <b>London</b> — checked daily with a dedicated fare call; it sits among the international deals.</li>
       <li>🛂 <b>Visa-easy boost</b> — visa-free / visa-on-arrival / eTA destinations rank higher.</li>
       <li>🚆 <b>Nearby airports</b> (optional) — ground transfer cost for two is added to the ticket price before judging a deal.</li>
     </ul>
@@ -663,7 +671,7 @@ function bindUI() {
   }));
 
   const chipMap = [
-    ["chip-epic", "epic"], ["chip-london", "london"], ["chip-visa", "visa"],
+    ["chip-epic", "epic"], ["chip-visa", "visa"],
     ["chip-direct", "direct"], ["chip-nearby", "nearby"],
   ];
   for (const [id, key] of chipMap) {
@@ -673,6 +681,14 @@ function bindUI() {
       renderAll();
     });
   }
+
+  $$("#scope-seg .seg-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.scope = btn.dataset.scope;
+      $$("#scope-seg .seg-btn").forEach((b) => b.classList.toggle("on", b === btn));
+      renderAll();
+    });
+  });
 
   byId("month-select").addEventListener("change", (e) => {
     state.month = e.target.value;

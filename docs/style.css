@@ -131,6 +131,16 @@ html[data-theme="dark"] .btn.wa { color: #06331a; }
 .b-partial { background: var(--epic-bg); border: 1px solid color-mix(in srgb, var(--epic) 40%, transparent); }
 .b-stale { background: var(--epic-bg); border: 1px solid color-mix(in srgb, var(--epic) 40%, transparent); }
 
+/* scope selector */
+.seg { display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; flex: none; }
+.seg-btn {
+  border: none; background: transparent; color: var(--muted);
+  font: inherit; font-size: 13px; font-weight: 700; padding: 6px 13px;
+  border-radius: 999px; cursor: pointer; white-space: nowrap;
+}
+.seg-btn:hover { color: var(--ink); }
+.seg-btn.on { background: var(--brand); color: #fff; }
+
 /* ---------- controls ---------- */
 .controls {
   position: sticky; top: 0; z-index: 40;
@@ -279,6 +289,7 @@ html[data-theme="dark"] .btn.wa { color: #06331a; }
 .visa-line.vs-eta { color: var(--visa-eta); }
 .visa-line.vs-evisa { color: var(--visa-evisa); }
 .visa-line.vs-visa_required { color: var(--visa-required); }
+.visa-line.vs-domestic { color: var(--brand); }
 
 .actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
 
@@ -331,6 +342,7 @@ html[data-theme="dark"] .btn.wa { color: #06331a; }
 .vshort.vs-eta { color: var(--visa-eta); }
 .vshort.vs-evisa { color: var(--visa-evisa); }
 .vshort.vs-visa_required { color: var(--visa-required); }
+.vshort.vs-domestic { color: var(--brand); }
 .mini-badge { font-size: 11px; font-weight: 800; border-radius: 6px; padding: 1px 7px; margin-left: 6px; }
 .mini-badge.EPIC { background: var(--epic-bg); color: var(--epic); }
 .mini-badge.GREAT { background: var(--great-bg); color: var(--great); }
