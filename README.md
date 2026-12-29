@@ -38,14 +38,14 @@ Create a **public** repo (free GitHub Pages needs public) — suggested name: `d
 
 ```bash
 cd "Air Travel Bot"
-git remote add origin https://github.com/<your-username>/deal.git
+git remote add origin https://github.com/Incre-mental142/deal.git
 git branch -M main
 git push -u origin main
 ```
 
 ### 2. Turn on the website
 Repo → **Settings → Pages** → Source: *Deploy from branch* → Branch: `main` / folder `/docs` → Save.
-Site goes live at `https://<your-username>.github.io/deal/` in a minute or two.
+Site goes live at `https://incre-mental142.github.io/deal/` in a minute or two.
 
 ### 3. Switch from demo data to live airline prices
 1. Create a free account at [developers.amadeus.com](https://developers.amadeus.com) (self-service, no card).
