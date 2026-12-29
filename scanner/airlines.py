@@ -35,6 +35,7 @@ AIRLINES = {
     "VJ": ("VietJet Air", "https://www.vietjetair.com"),
     "JT": ("Lion Air", "https://www.lionair.co.id"),
     "KU": ("Kuwait Airways", "https://www.kuwait-airways.com"),
+    "9I": ("Alliance Air", "https://www.allianceair.in"),
     "SQ": ("Singapore Airlines", "https://www.singaporeair.com"),
     "CX": ("Cathay Pacific", "https://www.cathaypacific.com"),
     "HX": ("Hong Kong Airlines", "https://www.hongkongairlines.com"),

@@ -542,6 +542,28 @@ function renderTable() {
   }).join("");
 }
 
+/* ---------------- airline coverage ---------------- */
+const AIRLINES_RARELY = [
+  "Small regional Indian carriers (FlyBig, TruJet, IndiaOne Air) — they rarely sell through agency/metasearch channels. Alliance Air (9I) does appear.",
+  "Charter and leisure-only carriers on niche routes.",
+  "Any airline + date combination that no traveller or agency searched in the last ~48 hours — the market cache simply expires.",
+];
+function renderCoverage() {
+  const sec = byId("sec-coverage");
+  if (!sec) return;
+  const list = (DATA.airlines_scanned || []).filter((a) => a.code);
+  const total = DATA.scan?.offers || 0;
+  sec.querySelector(".cov-scanned").innerHTML = list.length
+    ? list.map((a) =>
+        `<span class="airline-chip" title="${a.offers} fare${a.offers === 1 ? "" : "s"} seen in today's scan">${esc(a.name)}<i>${a.offers}</i></span>`
+      ).join("")
+    : "The airline list appears after the next scan (~06:00 IST).";
+  sec.querySelector(".cov-count").textContent = list.length
+    ? `${list.length} airlines · ${fmtN(total)} fares` : "";
+  sec.querySelector(".cov-rare").innerHTML =
+    AIRLINES_RARELY.map((r) => `<li>${esc(r)}</li>`).join("");
+}
+
 /* ---------------- header / banners / footer ---------------- */
 function renderHeader() {
   const badge = byId("mode-badge");
@@ -601,7 +623,7 @@ function aboutModal() {
       <li>🚆 <b>Nearby airports</b> (optional) — ground transfer cost for two is added to the ticket price before judging a deal.</li>
     </ul>
     <h4>Coverage &amp; honesty</h4>
-    <p>Fares are cached market prices (up to ~48h old) — always verify before booking. A few carriers or date pairs may be missing from the cache on a given day. Visa info is a snapshot (late 2026, MEA list) — always verify via the check links. The radar finds candidates; you verify before booking.</p>
+    <p>Fares are cached market prices (up to ~48h old) — always verify before booking. The <b>Airline coverage</b> section at the bottom of the page lists exactly which airlines appeared in today's scan and which are rarely or never covered. Visa info is a snapshot (late 2026, MEA list) — always verify via the check links. The radar finds candidates; you verify before booking.</p>
     <div class="close-row"><button class="btn primary js-close">Got it</button></div>`);
 }
 
@@ -649,6 +671,7 @@ function renderAll() {
   renderMap();
   renderSections();
   renderTable();
+  renderCoverage();
   renderFooter();
 }
 

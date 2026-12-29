@@ -104,7 +104,8 @@ Brand assets (og card / favicon PNGs) regenerate with `python3 scripts/make_bran
 
 ## Honesty notes
 
-- **Coverage:** most airlines incl. low-cost carriers (IndiGo, AirAsia…), via the Aviasales market cache. A few carriers/date pairs can be missing on a given day. Always cross-check on Google Flights — prices move fast.
+- **Airlines scanned:** the site's *Airline coverage* section lists the exact carriers that appeared in each day's scan, with per-airline fare counts — most airlines serving Delhi, including low-cost carriers (IndiGo, VietJet, flydubai, AirAsia…).
+- **Airlines not scanned:** small regional Indian carriers (FlyBig, TruJet, IndiaOne Air), charters, and any airline + date combination that nobody searched via metasearch in the last ~48h. Nothing is deliberately excluded — coverage is whatever the market cache holds that day.
 - **Visa info** is a snapshot (late 2026, [MEA list](https://www.mea.gov.in/VFFIN.htm)); rules change — the "check ↗" links go to official sources.
 - **Prices** are cached market fares converted from USD at the daily FX rate — the radar finds candidates, you verify before booking.
 - **Amadeus note:** the free self-service program the radar originally targeted was decommissioned 17 Jul 2026; the Amadeus provider remains in the code for anyone holding Enterprise credentials.

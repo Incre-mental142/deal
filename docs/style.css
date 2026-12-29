@@ -348,6 +348,19 @@ html[data-theme="dark"] .btn.wa { color: #06331a; }
 .mini-badge.GREAT { background: var(--great-bg); color: var(--great); }
 .mini-badge.GOOD { background: var(--good-bg); color: var(--good); }
 
+/* coverage */
+.cov-intro { color: var(--muted); font-size: 13.5px; margin: 2px 0 10px; max-width: 860px; }
+.cov-intro b { color: var(--ink); }
+.chips-airline { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+.airline-chip {
+  background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+  padding: 4px 11px; font-size: 12.5px; font-weight: 600; color: var(--ink);
+}
+.airline-chip i { font-style: normal; color: var(--muted); font-size: 11px; margin-left: 5px; }
+.cov-h { font-size: 14px; margin: 16px 0 4px; }
+.cov-rare { margin: 4px 0; padding-left: 20px; color: var(--muted); font-size: 13px; }
+.cov-rare li { margin: 3px 0; }
+
 /* ---------- modals / toast ---------- */
 #modal-root:not(:empty) {
   position: fixed; inset: 0; z-index: 100;

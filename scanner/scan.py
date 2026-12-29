@@ -9,6 +9,7 @@ Outputs (in docs/, served by GitHub Pages):
 import json
 import random
 import time
+from collections import Counter
 from datetime import timedelta
 from pathlib import Path
 
@@ -480,6 +481,17 @@ def run_scan(provider_name: str = "auto",
     duration_s = round(time.time() - started, 1)
     now = now_ist()
 
+    # ---- airline coverage (transparency: exactly who was scanned) ----------
+    carrier_counts: Counter = Counter()
+    for bucket in collected.values():
+        for o in bucket["offers"]:
+            if o.validating_carrier:
+                carrier_counts[o.validating_carrier] += 1
+    airlines_scanned = [
+        {"code": c, "name": airline_name(c), "offers": n}
+        for c, n in carrier_counts.most_common()
+    ]
+
     result = {
         "site": cfg.get("site", {}),
         "generated_at": now.isoformat(timespec="seconds"),
@@ -501,6 +513,7 @@ def run_scan(provider_name: str = "auto",
         },
         "deals": deals,
         "best_prices": best_prices,
+        "airlines_scanned": airlines_scanned,
     }
 
     # ---- write outputs -----------------------------------------------------
