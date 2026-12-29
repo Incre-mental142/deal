@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""DEL Deal Radar — CLI entry point.
+"""DEAL — daily flight deals radar from Delhi (DEL + A).
 
 Usage:
-  python3 run_scan.py                       # auto provider (amadeus if keys set, else demo)
-  python3 run_scan.py --wide                # scan every destination today
-  python3 run_scan.py --only LON,DXB        # scan specific destinations
+  python3 run_scan.py                       # auto provider (travelpayouts → amadeus → demo)
+  python3 run_scan.py --wide                # (non-bulk providers) scan every destination
+  python3 run_scan.py --only LON,DXB        # deep-dive specific destinations
   python3 run_scan.py --nearby              # include all nearby airports this run
   python3 run_scan.py --provider demo       # force demo data
-  python3 run_scan.py --max-calls 30        # override daily API budget
-  python3 run_scan.py --dry-run             # print only, write nothing
+  python3 run_scan.py --max-calls 30        # override daily API-call budget
+  python3 run_scan.py --dry-run             # print results, write nothing
 
-Credentials come from AMADEUS_CLIENT_ID / AMADEUS_CLIENT_SECRET env vars
-(or a local .env file). AMADEUS_ENV=test|production selects the Amadeus host.
+Credentials come from env vars (or a local .env file, git-ignored):
+  TRAVELPAYOUTS_TOKEN   — Travelpayouts (Aviasales) data API token  [primary]
+  AMADEUS_CLIENT_ID/SECRET — Amadeus (enterprise credentials only;
+                          the free self-service program closed Jul 2026)
+  AMADEUS_ENV           — test | production
 """
 
 import argparse
@@ -38,8 +41,10 @@ def load_dotenv() -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="DEL Deal Radar scanner")
-    parser.add_argument("--provider", choices=["auto", "amadeus", "demo"], default="auto")
+    parser = argparse.ArgumentParser(description="DEAL — flight deals radar from Delhi")
+    parser.add_argument("--provider",
+                        choices=["auto", "travelpayouts", "amadeus", "demo"],
+                        default="auto")
     parser.add_argument("--wide", action="store_true",
                         help="scan all destinations (ignore tier rotation)")
     parser.add_argument("--only", default="",
@@ -57,6 +62,7 @@ def main() -> int:
 
     from scanner.scan import print_summary, record_failure, run_scan
 
+    tp_token = os.environ.get("TRAVELPAYOUTS_TOKEN", "").strip()
     client_id = os.environ.get("AMADEUS_CLIENT_ID", "").strip()
     client_secret = os.environ.get("AMADEUS_CLIENT_SECRET", "").strip()
     env = (os.environ.get("AMADEUS_ENV") or "test").strip()
@@ -65,9 +71,18 @@ def main() -> int:
 
     provider = args.provider
     if provider == "auto":
-        provider = "amadeus" if (client_id and client_secret) else "demo"
+        if tp_token:
+            provider = "travelpayouts"
+        elif client_id and client_secret:
+            provider = "amadeus"
+        else:
+            provider = "demo"
+    if provider == "travelpayouts" and not tp_token:
+        print("TRAVELPAYOUTS_TOKEN not set — falling back to demo data.")
+        provider = "demo"
     if provider == "amadeus" and not (client_id and client_secret):
-        print("AMADEUS_CLIENT_ID / AMADEUS_CLIENT_SECRET not set — falling back to demo data.")
+        print("AMADEUS_CLIENT_ID / AMADEUS_CLIENT_SECRET not set — "
+              "falling back to demo data.")
         provider = "demo"
 
     only = {k.strip().upper() for k in args.only.split(",") if k.strip()} or None
@@ -82,6 +97,7 @@ def main() -> int:
             dry_run=args.dry_run,
             client_id=client_id or None,
             client_secret=client_secret or None,
+            tp_token=tp_token or None,
             env=env,
         )
         print_summary(result)

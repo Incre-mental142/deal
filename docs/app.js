@@ -361,6 +361,7 @@ function legHTML(d, segs, label, dateIso, durH) {
 }
 
 function detailsHTML(d) {
+  const hasSegs = d.segments && d.segments.out && d.segments.out.length;
   const scoreBits = [`savings ${d.savings_pct}%`];
   if (VISA_EASY.has(d.visa.status)) scoreBits.push("visa-easy");
   if (d.is_london) scoreBits.push("London watch");
@@ -375,8 +376,13 @@ function detailsHTML(d) {
   const notes = (d.notes || []).length
     ? `<ul class="notes">${d.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : "";
   return `
-    ${legHTML(d, d.segments.out, " outbound", d.out_date, d.duration_out_h)}
-    ${legHTML(d, d.segments.ret, " return", d.ret_date, d.duration_ret_h)}
+    ${hasSegs
+      ? legHTML(d, d.segments.out, " outbound", d.out_date, d.duration_out_h) +
+        legHTML(d, d.segments.ret, " return", d.ret_date, d.duration_ret_h)
+      : `<div class="leg">
+          <div class="leg-h">${fmtDay(d.out_date)} → ${fmtDay(d.ret_date)} · ${d.nights} nights${d.duration_out_h ? ` · ~${Math.round(d.duration_out_h)}h out, ~${Math.round(d.duration_ret_h || d.duration_out_h)}h back` : ""}</div>
+          <div class="trend">Flight numbers, exact times &amp; baggage: check on Google Flights or the airline site before booking ↗</div>
+        </div>`}
     <div class="math">
       <b>₹${fmtN(d.fare_inr)}</b> fare${d.ground_cost_inr ? ` + <b>₹${fmtN(d.ground_cost_inr)}</b> ground` : ""} = <b>₹${fmtN(d.effective_inr)}</b> per person
       · usual ₹${fmtN(d.usual_inr)} → <b>you save ₹${fmtN(d.usual_inr - d.effective_inr)} (${d.savings_pct}%)</b><br>
@@ -561,7 +567,7 @@ function renderFooter() {
     <p><b>Booking policy:</b> fares shown are airline <i>published</i> fares — what airlines sell on their own sites. Booking buttons link to the airline's official website only; aggregator-only fares are excluded by design.
     Some carriers (British Airways, American, Delta, most low-cost carriers) are not in the fare feed — London direct is still covered via Air India &amp; Virgin Atlantic.</p>
     <p><b>Visa notes:</b> status as of late 2026 per the <a href="https://www.mea.gov.in/VFFIN.htm" target="_blank" rel="noopener">MEA visa-facility list</a> — rules change, always verify via the "check" links. Prices move fast; confirm on the airline site before booking.</p>
-    <p class="muted">DEAL — DEL with an A ❤️ · scans daily ~06:00 IST · data: Amadeus published fares (cached) · map: Natural Earth (public domain) · built for Ashish &amp; family</p>`;
+    <p class="muted">DEAL — DEL with an A ❤️ · scans daily ~06:00 IST · data: Travelpayouts (Aviasales) market fares, ₹ at daily FX · map: Natural Earth (public domain) · built for Ashish &amp; family</p>`;
 }
 
 /* ---------------- modals ---------------- */
@@ -578,7 +584,7 @@ function aboutModal() {
     <p>Every fare scanned is compared against the sector's <b>usual price</b> — the median of fares observed over the last 30 days of scans (sale days excluded), seeded initially from Google-Flights-typical prices. Deals are then classified purely by discount:
     🔥 <b>EPIC</b> ≥35% below usual · ⚡ <b>GREAT</b> 25–34% · ✅ <b>GOOD</b> 15–24%.</p>
     <h4>Airline-direct only</h4>
-    <p>The radar uses airline <b>published fares</b> (what airlines sell on their own websites); OTA-negotiated fares are excluded by the data source. Every booking button goes to the airline's official site, with a Google Flights link to verify live prices first.</p>
+    <p>The radar uses real <b>market fares</b> from the Aviasales metasearch cache — most airlines, including low-cost carriers. Booking buttons go to the airline's official site only, with a Google Flights link to verify the live price first.</p>
     <h4>Your preferences, baked in</h4>
     <ul>
       <li>⚡ <b>Direct flights first</b> — one-stops only when clearly cheaper.</li>
@@ -587,21 +593,21 @@ function aboutModal() {
       <li>🚆 <b>Nearby airports</b> (optional) — ground transfer cost for two is added to the ticket price before judging a deal.</li>
     </ul>
     <h4>Coverage &amp; honesty</h4>
-    <p>Most full-service airlines are covered. A few (British Airways, American, Delta, most low-cost carriers) are not in the fare feed. Visa info is a snapshot (late 2026, MEA list) — always verify via the check links. Prices change fast — the radar finds candidates; you verify before booking.</p>
+    <p>Fares are cached market prices (up to ~48h old) — always verify before booking. A few carriers or date pairs may be missing from the cache on a given day. Visa info is a snapshot (late 2026, MEA list) — always verify via the check links. The radar finds candidates; you verify before booking.</p>
     <div class="close-row"><button class="btn primary js-close">Got it</button></div>`);
 }
 
 function goliveModal() {
   openModal(`
-    <h3>⚡ Go live in ~10 minutes (one-time)</h3>
+    <h3>⚡ Go live in ~2 minutes (one-time)</h3>
     <ol>
-      <li>Create a free account at <a href="https://developers.amadeus.com" target="_blank" rel="noopener">developers.amadeus.com</a> (self-service).</li>
-      <li>Open <b>My Self-Service Workspace</b> → copy the <b>TEST API Key</b> and <b>API Secret</b>.</li>
-      <li>In this project's GitHub repo: <b>Settings → Secrets and variables → Actions</b> → add two secrets:
-        <code>AMADEUS_CLIENT_ID</code> and <code>AMADEUS_CLIENT_SECRET</code>.</li>
-      <li>Go to the <b>Actions</b> tab → <b>Daily deal scan</b> → <b>Run workflow</b> (provider: auto). From the next morning it runs itself at ~06:00 IST.</li>
+      <li>Create a free account at <a href="https://www.travelpayouts.com" target="_blank" rel="noopener">travelpayouts.com</a> (Get Started → email + password → confirm email).</li>
+      <li>In the dashboard open <b>Profile → API token</b> and copy the token (a 32-character key).</li>
+      <li>In this project's GitHub repo: <b>Settings → Secrets and variables → Actions</b> → add a secret named
+        <code>TRAVELPAYOUTS_TOKEN</code> with that value.</li>
+      <li><b>Actions</b> tab → <b>Daily deal scan</b> → <b>Run workflow</b> (provider: auto). It then runs itself daily at ~06:00 IST.</li>
     </ol>
-    <p class="muted">The free monthly quota (check "API usage &amp; quota" in your Amadeus workspace) comfortably covers the default ~50 searches/day. Test-environment data is real but cached; you can later request production access for real-time fares (same free quota, pay-per-call beyond).</p>
+    <p class="muted">Data: Travelpayouts (Aviasales) market fares — real prices incl. low-cost carriers, converted to INR at the daily rate. Fares come from a search cache (up to ~48h old), so always verify on Google Flights / the airline site before booking.</p>
     <div class="close-row"><button class="btn primary js-close">Done</button></div>`);
 }
 

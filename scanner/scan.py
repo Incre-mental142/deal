@@ -158,15 +158,25 @@ def build_deal(offer, dest: dict, oi: dict, ev: dict, usual: float,
         if s["carrier"] not in codes:
             codes.append(s["carrier"])
             names.append(s.get("carrier_name") or airline_name(s["carrier"]))
+    if not names and offer.validating_carrier:
+        # market-fare offers carry no segments — airline comes from the code
+        codes = [offer.validating_carrier]
+        names = [airline_name(offer.validating_carrier)]
 
-    if offer.baggage_pieces >= 1:
-        bag_note = f"{offer.baggage_pieces} × {offer.baggage_kg or 23} kg checked"
+    has_segments = bool(seg_o or seg_r)
+    if has_segments:
+        if offer.baggage_pieces >= 1:
+            bag_note = f"{offer.baggage_pieces} × {offer.baggage_kg or 23} kg checked"
+        else:
+            bag_note = "Hand baggage only"
     else:
-        bag_note = "Hand baggage only"
+        bag_note = "Baggage: check with airline"
 
     flights = [s["number"] for s in seg_o] + [s["number"] for s in seg_r]
 
     notes = []
+    if not has_segments:
+        notes.append("Cached market fare — verify the live price on Google Flights before booking")
     if offer.is_direct:
         notes.append("Direct flight — first preference")
     else:
@@ -211,8 +221,8 @@ def build_deal(offer, dest: dict, oi: dict, ev: dict, usual: float,
         "out_date": offer.out_date,
         "ret_date": offer.ret_date,
         "nights": nights_between(offer.out_date, offer.ret_date),
-        "duration_out_h": elapsed_hours(seg_o),
-        "duration_ret_h": elapsed_hours(seg_r),
+        "duration_out_h": round(elapsed_hours(seg_o) or offer.dur_out_h or 0, 1),
+        "duration_ret_h": round(elapsed_hours(seg_r) or offer.dur_ret_h or 0, 1),
         "layovers": leg_layovers(seg_o) + leg_layovers(seg_r),
         "airlines": names,
         "airline_codes": codes,
@@ -245,6 +255,7 @@ def run_scan(provider_name: str = "auto",
              wide: bool = False, only=None, include_nearby: bool = False,
              max_calls: int | None = None, dry_run: bool = False,
              client_id: str | None = None, client_secret: str | None = None,
+             tp_token: str | None = None,
              env: str = "test") -> dict:
     started = time.time()
     cfg = load_config()
@@ -263,6 +274,7 @@ def run_scan(provider_name: str = "auto",
     provider = build_provider(
         provider_name, cfg,
         client_id=client_id, client_secret=client_secret,
+        tp_token=tp_token,
         env=env if env in ("test", "production") else "test",
         scan_date=today_iso,
     )
@@ -275,42 +287,86 @@ def run_scan(provider_name: str = "auto",
     plan = build_plan(cfg, today, wide=wide, only=only, include_nearby=include_nearby)
     o_map = origins_map(cfg)
 
-    collected = {}   # dest_key -> {"dest":, "offers": [RawOffer], "typicals": [float]}
-    api_calls = 0
+    collected = {}   # dest_key -> {"dest": dest, "offers": [RawOffer], "typicals": [float]}
     searches_ok = 0
     offers_seen = 0
     partial = False
     errors = []
     stop = False
 
-    for origin, dest, pairs in plan:
-        if stop:
-            break
-        for pair in pairs:
-            if limit is not None and api_calls >= limit:
+    dest_by_key = {d["key"]: d for d in cfg["destinations"]}
+    lo_days, hi_days = cfg["scan"]["horizon_days"]
+    min_dep = (today + timedelta(days=max(10, lo_days - 22))).isoformat()
+    max_dep = (today + timedelta(days=hi_days + 20)).isoformat()
+
+    def acceptable(o):
+        """Date-window sanity for bulk offers (any 3–16 night trip in horizon)."""
+        if not (min_dep <= o.out_date <= max_dep):
+            return False
+        try:
+            n = nights_between(o.out_date, o.ret_date)
+        except ValueError:
+            return False
+        return 3 <= n <= 16
+
+    if hasattr(provider, "bulk_search"):
+        # Bulk-sweep providers (Travelpayouts): one call per origin covers
+        # every watched sector — far cheaper than per-sector searches.
+        origin_codes = []
+        for origin, dest, pairs in plan:
+            if origin not in origin_codes:
+                origin_codes.append(origin)
+        for origin_code in origin_codes:
+            if limit is not None and provider.calls >= limit:
                 partial = True
-                stop = True
                 break
-            if provider.counts_calls:
-                api_calls += 1
             try:
-                offers, meta = provider.search(origin, dest, pair)
-            except QuotaExceeded:
-                partial = True
-                stop = True
-                errors.append("Amadeus free monthly quota exhausted — scan stopped early")
-                break
+                bulk = provider.bulk_search(origin_code)
             except ProviderError as e:
-                errors.append(f"{origin}->{dest['key']} {pair.out_date}: {e}")
+                errors.append(f"bulk sweep {origin_code}: {e}")
                 continue
+            for dkey, offers in bulk.items():
+                dest = dest_by_key.get(dkey)
+                if dest is None:
+                    continue
+                keep = [o for o in offers if acceptable(o)]
+                if not keep:
+                    continue
+                bucket = collected.setdefault(
+                    dkey, {"dest": dest, "offers": [], "typicals": []}
+                )
+                bucket["offers"].extend(keep)
+                offers_seen += len(keep)
             searches_ok += 1
-            offers_seen += len(offers)
-            bucket = collected.setdefault(
-                dest["key"], {"dest": dest, "offers": [], "typicals": []}
-            )
-            bucket["offers"].extend(offers)
-            if meta.get("typical"):
-                bucket["typicals"].append(float(meta["typical"]))
+    else:
+        for origin, dest, pairs in plan:
+            if stop:
+                break
+            for pair in pairs:
+                if limit is not None and provider.calls >= limit:
+                    partial = True
+                    stop = True
+                    break
+                try:
+                    offers, meta = provider.search(origin, dest, pair)
+                except QuotaExceeded:
+                    partial = True
+                    stop = True
+                    errors.append("API quota exhausted — scan stopped early")
+                    break
+                except ProviderError as e:
+                    errors.append(f"{origin}->{dest['key']} {pair.out_date}: {e}")
+                    continue
+                searches_ok += 1
+                offers_seen += len(offers)
+                bucket = collected.setdefault(
+                    dest["key"], {"dest": dest, "offers": [], "typicals": []}
+                )
+                bucket["offers"].extend(offers)
+                if meta.get("typical"):
+                    bucket["typicals"].append(float(meta["typical"]))
+
+    api_calls = provider.calls
 
     # ---- score & assemble -------------------------------------------------
     deals = []
@@ -411,8 +467,8 @@ def run_scan(provider_name: str = "auto",
                 "best_dates": f"{date_short(best_any.out_date)} – {date_short(best_any.ret_date)}",
                 "best_out_date": best_any.out_date,
                 "best_ret_date": best_any.ret_date,
-                "best_airlines": [airline_name(c) for c in
-                                  [best_any.segments_out[0]["carrier"]] if best_any.segments_out],
+                "best_airlines": [airline_name(best_any.validating_carrier)]
+                if best_any.validating_carrier else [],
                 "lowest_seen_inr": lowest,
                 "visa": visa_payload(dest),
             })

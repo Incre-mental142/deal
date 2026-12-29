@@ -42,6 +42,7 @@ class AmadeusProvider(BaseProvider):
         self.min_layover_m = min_layover_m
         self._token = None
         self._token_exp = 0.0
+        self.calls = 0
         self.warnings: list[str] = []
 
     # -- auth ---------------------------------------------------------------
@@ -73,6 +74,7 @@ class AmadeusProvider(BaseProvider):
     # -- search ---------------------------------------------------------------
 
     def search(self, origin: str, dest_cfg: dict, pair):
+        self.calls += 1
         params = {
             "originLocationCode": origin,
             "destinationLocationCode": dest_cfg["iata"],

@@ -4,7 +4,7 @@
 
 A self-running radar that hunts air-travel deals from New Delhi every morning, classifies them by discount, plots them on a world map, and serves them on a public web link you can share with anyone (wife, family, friends) — with one-tap WhatsApp forwarding per deal.
 
-- **Booking policy:** airline-direct only. Fares shown are airline *published* fares — what airlines sell on their own websites. Every deal's primary button links to the **airline's official site**; aggregator/OTA-negotiated fares are excluded by design. A Google Flights link on every deal lets you verify the live price first.
+- **Booking policy:** airline-direct only. Every deal's primary button links to the **airline's official site**; a Google Flights link on every deal lets you verify the live price first. Fares are cached market prices (up to ~48h old).
 - **Usual price (the baseline every deal is measured against):** a rolling 30-day median of fares actually scanned on each sector (sale days excluded), seeded initially from Google-Flights-typical prices in `config/deal_config.json`. After ~8 days of scans the usual price becomes fully self-calibrated from live data.
 - **Discount classification:** 🔥 **EPIC** ≥ 35% below usual · ⚡ **GREAT** 25–34% · ✅ **GOOD** 15–24%.
 
@@ -12,7 +12,7 @@ A self-running radar that hunts air-travel deals from New Delhi every morning, c
 
 ```
 GitHub Actions (daily ~06:00 IST, free)
-   └─ python3 run_scan.py            ← scans sectors via Amadeus (published fares)
+   └─ python3 run_scan.py            ← sweeps market fares via Travelpayouts (Aviasales)
         └─ writes docs/deals.json, history.json, scan_log.json, commits them
               └─ GitHub Pages serves docs/ as the website (public link, shareable)
                     └─ anyone opens the link → deals, map, filters, WhatsApp share
@@ -48,16 +48,17 @@ Repo → **Settings → Pages** → Source: *Deploy from branch* → Branch: `ma
 Site goes live at `https://incre-mental142.github.io/deal/` in a minute or two.
 
 ### 3. Switch from demo data to live airline prices
-1. Create a free account at [developers.amadeus.com](https://developers.amadeus.com) (self-service, no card).
-2. Open **My Self-Service Workspace** → copy the **TEST API Key** and **API Secret**.
-3. Repo → **Settings → Secrets and variables → Actions** → *New repository secret*, twice:
-   - `AMADEUS_CLIENT_ID` = your API key
-   - `AMADEUS_CLIENT_SECRET` = your API secret
+> Amadeus closed its free Self-Service developer program on 17 July 2026 (Enterprise access is now a paid sales process), so the radar uses the **Travelpayouts (Aviasales) Travel Data API** — free, self-serve, and it includes low-cost carriers (IndiGo, AirAsia…) that GDS feeds never carried.
+
+1. Create a free account at [travelpayouts.com](https://www.travelpayouts.com) (Get Started → email + password → confirm email).
+2. Dashboard → **Profile → API token** → copy the token (32-character key).
+3. Repo → **Settings → Secrets and variables → Actions** → *New repository secret*:
+   - `TRAVELPAYOUTS_TOKEN` = your token
 4. Repo → **Actions** tab → **Daily deal scan** → **Run workflow** (provider `auto`).
 
 The site badge flips from ◐ **Demo data** to ● **Live data**. From the next morning it runs itself at ~06:00 IST.
 
-> Free quota: check *API usage & quota* in your Amadeus workspace (commonly ~2,000 calls/month for Flight Offers Search). The default budget is 55 searches/day ≈ 1,650/month — comfortably inside. Tune `scan.max_api_calls_per_day` in the config if needed. The test environment serves cached real fares; you can later request production access for real-time fares (same free quota, pay-per-call beyond it).
+> The data API is free with the token; the scanner makes ~13 gentle calls a day (spaced out — the API dislikes bursts). Prices are USD market fares converted to INR at the daily rate (fallback rate in config). Fares come from a search cache (up to ~48h old) — that's why every deal carries a Google Flights "verify live" link.
 
 ### 4. Share it
 Send the link to your wife / family — the ⚙️ settings gear on the site lets *each person* privately save a quick-share WhatsApp contact (stored only in their own browser, never on the site).
@@ -65,9 +66,9 @@ Send the link to your wife / family — the ⚙️ settings gear on the site let
 ## Daily operation
 
 - **Schedule:** 00:30 UTC = 06:00 IST daily (GitHub may add a few minutes' jitter).
-- **Rotation:** London + 9 favourites daily; tier-2 sectors every 3rd day; tier-3 every 6th — keeps quota usage ~48 searches/day.
-- **Manual runs:** Actions → *Daily deal scan* → Run workflow (tick **wide** for a full sweep of all ~60 sectors).
-- **Resilience:** if a scan fails, the site shows a ⏰ staleness banner (>30h) and the last good data stays. Partial scans (quota hit) are flagged too.
+- **Sweep:** Travelpayouts mode covers every watched sector daily in one bulk sweep (~13 spaced API calls — London watch gets its own dedicated call). Tier rotation only applies to legacy per-sector providers.
+- **Manual runs:** Actions → *Daily deal scan* → Run workflow (`--wide` full sweep for per-sector providers; `--only LON,DXB` for deep-dives via `run_scan.py`).
+- **Resilience:** three merged cache sources (bulk v3 + destination-specific + classic cheap/direct) so a briefly-empty cache never blanks the radar. If a scan fails, the site shows a ⏰ staleness banner (>30h) and the last good data stays. Partial scans are flagged too.
 
 ## Configuration — `config/deal_config.json`
 
@@ -102,17 +103,19 @@ Brand assets (og card / favicon PNGs) regenerate with `python3 scripts/make_bran
 
 ## Honesty notes
 
-- **Coverage:** the fare feed excludes some airlines (British Airways, American, Delta, most low-cost carriers). London direct is still covered via Air India & Virgin Atlantic, plus one-stops on Gulf/Turkish/European carriers. Always cross-check on Google Flights — prices move fast.
+- **Coverage:** most airlines incl. low-cost carriers (IndiGo, AirAsia…), via the Aviasales market cache. A few carriers/date pairs can be missing on a given day. Always cross-check on Google Flights — prices move fast.
 - **Visa info** is a snapshot (late 2026, [MEA list](https://www.mea.gov.in/VFFIN.htm)); rules change — the "check ↗" links go to official sources.
-- **Prices** are indicative published fares; the radar finds candidates, you verify before booking.
+- **Prices** are cached market fares converted from USD at the daily FX rate — the radar finds candidates, you verify before booking.
+- **Amadeus note:** the free self-service program the radar originally targeted was decommissioned 17 Jul 2026; the Amadeus provider remains in the code for anyone holding Enterprise credentials.
 
 ## Troubleshooting
 
 | Symptom | Fix |
 |---|---|
-| Site shows ◐ Demo data | `AMADEUS_CLIENT_ID` / `AMADEUS_CLIENT_SECRET` secrets missing/typo'd, or workflow ran with provider `demo` |
+| Site shows ◐ Demo data | `TRAVELPAYOUTS_TOKEN` secret missing/typo'd, or workflow ran with provider `demo` |
 | ⏰ Stale banner | Check the **Actions** tab for failed runs; the banner points you there |
-| 429 / quota errors in logs | Monthly free quota exhausted — wait for reset, lower `max_api_calls_per_day`, or request Amadeus production access |
+| Live scan returns 0 offers | The Aviasales cache can be briefly empty for DEL — the scanner retries and merges three sources; check again after the next run, and verify the token at Profile → API token |
+| auth failed (401/403) in logs | Token wrong or regenerated — update the `TRAVELPAYOUTS_TOKEN` secret |
 | Pages 404 | Settings → Pages must point at `main` / `/docs`; first build takes ~1–2 min |
 | New destination not on map | Add coordinates to `COORDS` in `docs/app.js` |
 

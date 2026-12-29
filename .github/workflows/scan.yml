@@ -14,7 +14,7 @@ on:
         description: "Data provider"
         type: choice
         default: auto
-        options: [auto, amadeus, demo]
+        options: [auto, travelpayouts, amadeus, demo]
 
 permissions:
   contents: write
@@ -46,6 +46,7 @@ jobs:
             python3 run_scan.py --provider "${{ inputs.provider }}"
           fi
         env:
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
           AMADEUS_CLIENT_ID: ${{ secrets.AMADEUS_CLIENT_ID }}
           AMADEUS_CLIENT_SECRET: ${{ secrets.AMADEUS_CLIENT_SECRET }}
           AMADEUS_ENV: ${{ secrets.AMADEUS_ENV }}

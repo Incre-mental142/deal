@@ -30,6 +30,8 @@ class RawOffer:
     baggage_pieces: int = 0
     baggage_kg: int | None = None
     seats_left: int | None = None
+    dur_out_h: float | None = None
+    dur_ret_h: float | None = None
 
     @property
     def is_direct(self) -> bool:

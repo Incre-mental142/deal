@@ -3,9 +3,10 @@
 from .amadeus import AmadeusProvider
 from .base import BaseProvider, ProviderError, QuotaExceeded
 from .demo import DemoProvider
+from .travelpayouts import TravelpayoutsProvider
 
 __all__ = [
-    "AmadeusProvider", "DemoProvider", "BaseProvider",
+    "AmadeusProvider", "DemoProvider", "TravelpayoutsProvider", "BaseProvider",
     "ProviderError", "QuotaExceeded", "build_provider",
 ]
 
@@ -15,11 +16,22 @@ def build_provider(
     cfg: dict,
     client_id: str | None = None,
     client_secret: str | None = None,
+    tp_token: str | None = None,
     env: str = "test",
     scan_date: str = "",
 ) -> BaseProvider:
     if provider == "demo":
         return DemoProvider(cfg, scan_date)
+    if provider == "travelpayouts":
+        if not tp_token:
+            raise ProviderError(
+                "Travelpayouts provider selected but TRAVELPAYOUTS_TOKEN is not set"
+            )
+        return TravelpayoutsProvider(
+            tp_token,
+            cfg,
+            fx_fallback=float(cfg.get("fx", {}).get("usd_inr_fallback", 88.0)),
+        )
     if provider == "amadeus":
         if not client_id or not client_secret:
             raise ProviderError(
