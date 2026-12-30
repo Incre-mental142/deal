@@ -33,6 +33,8 @@ AIRLINES = {
     "MH": ("Malaysia Airlines", "https://www.malaysiaairlines.com"),
     "AK": ("AirAsia", "https://www.airasia.com"),
     "VJ": ("VietJet Air", "https://www.vietjetair.com"),
+    "XJ": ("Thai AirAsia X", "https://www.airasia.com"),
+    "OD": ("Batik Air Malaysia", "https://www.batikair.com"),
     "JT": ("Lion Air", "https://www.lionair.co.id"),
     "KU": ("Kuwait Airways", "https://www.kuwait-airways.com"),
     "9I": ("Alliance Air", "https://www.allianceair.in"),
