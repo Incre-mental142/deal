@@ -40,11 +40,7 @@ jobs:
 
       - name: Run deal scan
         run: |
-          if [ "${{ inputs.wide }}" = "true" ]; then
-            python3 run_scan.py --provider "${{ inputs.provider }}" --wide
-          else
-            python3 run_scan.py --provider "${{ inputs.provider }}"
-          fi
+          python3 run_scan.py --provider "${{ inputs.provider || 'auto' }}" ${{ (inputs.wide && '--wide') || '' }}
         env:
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
           AMADEUS_CLIENT_ID: ${{ secrets.AMADEUS_CLIENT_ID }}

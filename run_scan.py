@@ -43,7 +43,7 @@ def load_dotenv() -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="DEAL — flight deals radar from Delhi")
     parser.add_argument("--provider",
-                        choices=["auto", "travelpayouts", "amadeus", "demo"],
+                        choices=["auto", "travelpayouts", "amadeus", "demo", ""],
                         default="auto")
     parser.add_argument("--wide", action="store_true",
                         help="scan all destinations (ignore tier rotation)")
@@ -56,6 +56,8 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true",
                         help="print results without writing files")
     args = parser.parse_args()
+    if not args.provider:
+        args.provider = "auto"  # tolerate an explicitly-empty --provider ""
 
     load_dotenv()
     sys.path.insert(0, str(ROOT))
